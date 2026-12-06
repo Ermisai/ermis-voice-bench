@@ -1,0 +1,8 @@
+hf_dataset/
+__pycache__/
+*.pyc
+.DS_Store
+*.wav
+*.tar.gz
+# Call recordings withheld until the voices used are documented
+site/demo/

@@ -1,0 +1,416 @@
+id,origem,fala_anterior_agente,fala_cliente,rotulo_humano,rotulo_ermis,rotulo_ermis_sem_limiar,prob_negativo,prob_neutro,prob_positivo
+pizzaria-sarcastico-0071-t01,bateria_simulada,"Olá, bem-vindo à Sabor Express. Como posso ajudar você hoje?",Ah que maravilha o pedido que era pra chegar ha uma hora ainda nao deu sinal de viva em,negativo,negativo,negativo,0.99,0.01,0.0
+manual-05,escrito_a_mao,"Bom dia, Central da Fibra, em que posso ajudar?",Bom dia.,neutro,neutro,neutro,0.0,1.0,0.0
+varejo-hesitante-0229-t17,bateria_simulada,"Sim, ainda estou aqui, mas encerramos a chamada. Até logo.",ah entendi,neutro,neutro,neutro,0.0,1.0,0.0
+clinica-neutro-0000-t03,bateria_simulada,"Olá, Roberto. Como posso ajudar você hoje? Escolha: uma, agendar exame; duas, resultado; três, financeiro.",eu queira ver o resultado de um exame,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-agendamento-apressado-0004,roteiro_ligabr,"Perfeito. Sua visita foi agendada com sucesso. O número do protocolo é dois mil e vinte e quatro, zero cinco, quinze, trinta e quatro, vinte e um.","Tá bom, anotado. Obrigado.",neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-ura-hesitante-0004,roteiro_ligabr,Olá boa tarde seja muito bem-vindo à Central de Atendimento da Conecta Fácil meu nome é Camila em que posso ajudar,É... ahn boa tarde eu eu queria ahn confirmar uma uma informação que eu que eu recebi por e-mail sabe,neutro,neutro,neutro,0.01,0.99,0.0
+servico_publico-sarcastico-0363-t05,bateria_simulada,Entendi. Pode me informar o CEP da sua rua para eu verificar?,"Ah, espera um pouco que eu vou achar esse papel aqui.",neutro,neutro,neutro,0.01,0.99,0.0
+manual-09,escrito_a_mao,Seu problema foi resolvido?,"Nossa, finalmente! Muito obrigada, você me salvou.",positivo,positivo,positivo,0.0,0.0,1.0
+banco_cobranca-monossilabico-0409-t05,bateria_simulada,"Certo, vou emitir seu boleto. Deseja que eu envie para o e-mail cadastrado ou...",No zap,neutro,neutro,neutro,0.0,1.0,0.0
+farmacia-hesitante-0218-t17,bateria_simulada,Entendido. Sinto muito por não ter fechado a venda. Algo mais?,"Ótimo, adorei perder meutempo esperando aqui.",negativo,negativo,negativo,1.0,0.0,0.0
+manual-31,escrito_a_mao,O prazo de entrega é de três a cinco dias úteis.,Ok.,neutro,neutro,neutro,0.0,1.0,0.0
+manual2-07,escrito_a_mao,Encontrei aqui um reembolso de cinquenta reais no seu nome.,"Jura? Que notícia boa, eu nem sabia disso.",neutro,positivo,positivo,0.03,0.05,0.92
+ura-jovem_girias-0077-t15,bateria_simulada,"Certo, Lucas. Vamos aguardar a transferência. Algo mais?",nã valeu.,neutro,neutro,neutro,0.06,0.93,0.01
+varejo-apressado-0159-t05,bateria_simulada,"Peço desculpas, Sr. Roberto. O senhor deseja saber o status de qual pedido?",O que chegou ontem.,neutro,neutro,neutro,0.01,0.99,0.0
+seguradora-irritado-0205-t09,bateria_simulada,Obrigado. O sistema indica que a peça chega amanhã. Posso te ajudar com algo mais?,amanhã você tá brincando comigo,negativo,negativo,negativo,1.0,0.0,0.0
+ligabr-pedido-neutro-0002-x177,roteiro_ligabr,Certo. Pagamento no débito. Tudo anotado. O entregador vai com a máquina.,"Ótimo. Muito obrigado, Ana.",positivo,neutro,neutro,0.0,0.6,0.4
+agendamento-monossilabico-0342-t03,bateria_simulada,Entendido. Qual é o seu nome completo?,carlos mendes,neutro,neutro,neutro,0.0,1.0,0.0
+manual-15,escrito_a_mao,Sua internet deve voltar em até 24 horas.,"Vinte e quatro horas? Eu trabalho de casa, eu vou perder o dia inteiro.",negativo,negativo,negativo,0.99,0.01,0.0
+pizzaria-idoso-0169-t15,bateria_simulada,"Por nada. Tenha um excelente dia. Tchau, tchau.",Tchau meu filho,neutro,neutro,neutro,0.0,0.99,0.01
+energia_saneamento-sarcastico-0452-t07,bateria_simulada,"Obrigada. Você confirma que o endereço é Rua das Flores, número cinquenta?","Agradeço a checagem, mas si é esse mesmo.",neutro,neutro,neutro,0.0,0.97,0.03
+provedor-desconfiado_robo-0212-t13,bateria_simulada,"Ok, registrei o interesse. Precisa de mais alguma coisa, Roberto?",num,neutro,neutro,neutro,0.0,1.0,0.0
+provedor-interrompe-0310-t13,bateria_simulada,Poderia repetir o que disse após ter feito o procedimento?,"Não resolveu, continuo sem coneção",neutro,neutro,neutro,0.31,0.69,0.0
+transporte-irritado-0250-t17,bateria_simulada,"Claro, vou transferir. Pode aguardar um momento?",Espero mas não muito,neutro,negativo,negativo,0.79,0.21,0.0
+clinica-irritado-0126-t09,bateria_simulada,"Não tenho WhatsApp. Pode ser por e-mail, por favor?","Não, eu desisto. Tem alguém de carne e osso aí?",negativo,negativo,negativo,1.0,0.0,0.0
+banco_cobranca-irritado-0283-t03,bateria_simulada,"Sr. Roberto, estou vendo aqui um boleto vencido de oitocentos reais. É sobre isso?",Sim e tá errado eu já paguei isso mês passado que saca.,negativo,negativo,negativo,0.96,0.04,0.0
+ligabr-agendamento-fala_muito-0001,roteiro_ligabr,"Compreendo, senhor Carlos. O senhor então gostaria de verificar a outra opção, na quinta-feira, dia dez de agosto, às três da tarde, na unidade Bandeirantes?","Isso! Essa mesmo! Três da tarde. Ah, essa é ótima. Na quinta-feira, não tenho compromisso nenhum, posso ir tranquilo. A unidade Bandeirantes é pertinho aqui de casa, eu vou a pé. É bom pra exercitar a perna, sabe? Mesmo com o joelho assim, o médico falou que uma caminhadinha leve faz bem. E olha que eu gosto de caminhar! Antigamente eu corria na orla, uns dez quilômetros todo dia, mas agora com a idade...",positivo,positivo,positivo,0.0,0.02,0.98
+banco_cobranca-monossilabico-0017-t11,bateria_simulada,"O sistema está demorando para processar, peço desculpas. Pode aguardar um instante?",Que maravilha esse sistema de vocês é uma porcaria mesmo viu seu mbecil,negativo,negativo,negativo,1.0,0.0,0.0
+energia_saneamento-fala_muito-0186-t13,bateria_simulada,Ótimo. Deseja tratar de mais alguma coisa hoje?,Não só isso mesmo obrigado pela ajuda,neutro,neutro,neutro,0.0,0.88,0.12
+ligabr-agendamento-interrompe-0002-x51,roteiro_ligabr,"Verificando novamente...  Tenho uma visita disponível para amanhã, quinta-feira, no período da manhã. O técnico chega entre oito e doze horas. Pode ser?","Ah, tá, entre oito e doze. Sim, sem problema. Perfeito. Pode marcar.",neutro,neutro,neutro,0.0,0.52,0.48
+clinica-irritado-0462-t05,bateria_simulada,Pode me informar o número do protocolo que recebeu na recepção?,"Onúmero é oito quatro três dois um, obrigado",neutro,neutro,neutro,0.0,1.0,0.0
+varejo-interrompe-0131-t09,bateria_simulada,O sistema informa que houve um atraso logístico na base de Osasco. Tudo bem?,"Ótimo, adorei ficar esperando sentado o dia inteiro sem nenhum aviso.",negativo,negativo,negativo,1.0,0.0,0.0
+ura-sarcastico-0049-t11,bateria_simulada,"Desculpe, não entendi. Deseja saldo ou segunda via?",Segunda via,neutro,neutro,neutro,0.0,1.0,0.0
+banco_cobranca-irritado-0451-t09,bateria_simulada,Entendido. Você prefere receber por e-mail ou via SMS?,Eh... o meu... eh que o...,neutro,neutro,neutro,0.21,0.79,0.0
+ligabr-agendamento-hesitante-0008,roteiro_ligabr,"De nada, senhor Ricardo. A Solução Conectada agradece seu contato e tenha um excelente dia.","Igualmente, tchau tchau.",neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-agendamento-neutro-0008,roteiro_ligabr,Eu que agradeço. Tenha um excelente dia!,"Pra você também, tchau tchau.",neutro,neutro,neutro,0.0,1.0,0.0
+clinica-irritado-0294-t13,bateria_simulada,Tudo bem. Algum outro assunto que queira tratar antes de encerrarmos?,Não quero mais nada.,neutro,neutro,neutro,0.01,0.99,0.0
+ligabr-livre-apressado-0002-x87,roteiro_ligabr,"Maravilha! Então tá tudo confirmado. Eu chego um pouco antes, talvez uns  quinze minutinhos, pra já pegar uma mesa. Pode ser?","Beleza! Perfeito. Assim que eu sair daqui, já vou direto.",positivo,neutro,positivo,0.0,0.36,0.64
+ura-idoso-0259-t21,bateria_simulada,Entendido. Mais alguma coisa?,"nã, só iço, muito obrigado.",neutro,neutro,neutro,0.0,0.97,0.03
+manual-10,escrito_a_mao,Seu problema foi resolvido?,"Resolveu sim, funcionou direitinho.",neutro,neutro,neutro,0.0,0.71,0.29
+banco_cobranca-irritado-0339-t13,bateria_simulada,Aguarde um momento enquanto conecto você ao setor responsável. Pode ser?,"ta, tudo bem.",neutro,neutro,neutro,0.01,0.99,0.0
+ligabr-agendamento-neutro-0006,roteiro_ligabr,"Rua das Palmeiras, cento e cinquenta, bairro Floriano. Confirmado. Só um momento, por favor, enquanto eu verifico a disponibilidade de horários pra instalação.",Tá bom.,neutro,neutro,neutro,0.0,1.0,0.0
+condominio_imobiliaria-apressado-0305-t01,bateria_simulada,"Olá, aqui é a Primeiro Lar. Com quem eu falo?",Oi é o Ricardo,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-segunda_via-fala_muito-0003-x184,roteiro_ligabr,"De nada, senhor Marcos. Fico feliz em ajudar. Tem mais alguma coisa em que eu possa te auxiliar hoje?","Não, Fernanda, é só isso mesmo. Muito obrigado pela sua atenção e pela agilidade. Tenha um excelente dia e um ótimo final de semana, viu? Aproveite bastante, porque o tempo voa!",positivo,positivo,positivo,0.0,0.13,0.87
+farmacia-apressado-0260-t19,bateria_simulada,Como posso te ajudar mais?,"Nenhum, valeu.",neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-pedido-neutro-0000-x175,roteiro_ligabr,"No crédito, perfeito. O entregador levará a maquininha.  A previsão de entrega é de quarenta a cinquenta minutos.","Muito obrigado, Ana. Tenha um bom dia.",positivo,neutro,neutro,0.0,0.88,0.12
+ura-idoso-0147-t19,bateria_simulada,Disponha. Já transferindo.,"Peraí, acabei de lembrar, o técnico já veio aqui semana passada,",neutro,neutro,neutro,0.13,0.87,0.0
+escola-fala_muito-0108-t05,bateria_simulada,Entendi. Você confirma que o e-mail cadastrado é b.menezes@email.com?,isso exatamente esse muito obrigado pela atenção viu ah e aproveitando queria ver se tem aula de reforço na sexta,neutro,neutro,neutro,0.0,0.54,0.46
+agendamento-monossilabico-0342-t05,bateria_simulada,"Certo, Carlos. Você já tem o número do protocolo em ma...",Já recebi por e-mail.,neutro,neutro,neutro,0.0,1.0,0.0
+energia_saneamento-sarcastico-0228-t13,bateria_simulada,Entendi. Você confirma o desejo de ser transferido?,Confirmo.,neutro,neutro,neutro,0.0,1.0,0.0
+banco_cobranca-irritado-0395-t25,bateria_simulada,Estamos quase lá.,Tá bom então.,neutro,neutro,neutro,0.15,0.85,0.0
+seguradora-confuso-0345-t03,bateria_simulada,"Certo, dona Marta, como posso ajudar hoje? Digite ou diga: um, guincho; dois, boleto; três, vistoria.","Não, olha, é Márcia, com 'c' de casa. M A R C I A.",neutro,neutro,neutro,0.3,0.7,0.0
+pizzaria-idoso-0001-t19,bateria_simulada,Obrigado. Mais alguma coisa?,Só isso mesmo muito obrigado,neutro,neutro,neutro,0.0,0.97,0.03
+manual-00,escrito_a_mao,"Posso confirmar o seu endereço na Rua das Flores, 120?",Sim.,neutro,neutro,neutro,0.0,1.0,0.0
+manual2-00,escrito_a_mao,"Prontinho, seu pedido saiu para entrega.","Opa, que maravilha! Tô morrendo de fome.",positivo,positivo,positivo,0.01,0.01,0.98
+ligabr-segunda_via-hesitante-0001-x188,roteiro_ligabr,"Ótimo. O boleto já foi enviado. Em poucos minutos estará na sua caixa de entrada, tá bom?","Ah, que bom! Muito obrigado, viu? Me ajudou muito.",positivo,positivo,positivo,0.0,0.01,0.99
+clinica-neutro-0224-t15,bateria_simulada,"Entendido, trocado. Pode me informar seu CPF para o cadastro?",é zero um três quatro cinco seissete oito nove,neutro,neutro,neutro,0.0,1.0,0.0
+banco_cobranca-neutro-0045-t09,bateria_simulada,"Não entendi, pode repetir qual formato prefere?","Por e-mail, é melho.",neutro,neutro,neutro,0.0,1.0,0.0
+varejo-apressado-0271-t11,bateria_simulada,Compreendo. O status do seu pedido é: aguardando envio. Deseja saber algo mais?,ótimo adorei ficar duas,neutro,positivo,positivo,0.09,0.11,0.8
+seguradora-irritado-0205-t01,bateria_simulada,"Olá, bem-vindo à SeguraAuto. Como posso ajudar você hoje?",olha faz 3 dias que meu carro tá na oficina e ninguém me deuretorno do reparo,neutro,negativo,negativo,0.93,0.07,0.0
+manual-17,escrito_a_mao,A sua consulta está confirmada para quinta às dez.,"Beleza, valeu!",neutro,neutro,neutro,0.0,0.99,0.01
+servico_publico-jovem_girias-0447-t01,bateria_simulada,"Olá, sou o assistente da prefeitura de Vila Esperança. Como posso ajudar você hoje?",então mano tem uma lâmpada queimada aqui na rua há dias tá perigo,neutro,negativo,negativo,0.75,0.25,0.0
+ligabr-livre-idoso-0003,roteiro_ligabr,"Eu entendo perfeitamente, vovô. Mas está tudo anotadinho.  Só para confirmar o que conversamos, o endereço é Rua das Hortênsias, duzentos e trinta e cinco, no Jardim das Flores. A partir das sete da noite. Certo?","É isso mesmo, minha querida.  Rua das Hortênsias, duzentos e trinta e cinco, Jardim das Flores. Sete horas.  Que bom. É bom ter você para me ajudar com essas coisas.",positivo,positivo,positivo,0.0,0.02,0.98
+manual2-08,escrito_a_mao,Seu cadastro foi atualizado.,"Que bom, finalmente consegui resolver isso. Obrigada!",positivo,positivo,positivo,0.0,0.01,0.99
+seguradora-monossilabico-0051-t19,bateria_simulada,Compreendido. Precisa de mais alguma informacao hoje?,nao obrigada,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-ura-apressado-0004,roteiro_ligabr,"Bem-vindo à Central de Atendimento. Para vendas, digite um. Para suporte técnico, digite dois. Para financeiro, digite três.",Dois.,neutro,neutro,neutro,0.0,1.0,0.0
+servico_publico-fala_muito-0321-t01,bateria_simulada,"Olá, Prefeitura de Sol Nascente, como posso ajudar hoje?",olha é que faz uma semana que o lixeiro num passa aqui na minha rua e o lixo tá cheirando mal é uma maravilha né e ainda queira ver o iptu que não chegou,negativo,negativo,negativo,1.0,0.0,0.0
+provedor-desconfiado_robo-0380-t05,bateria_simulada,Obrigada. Gostaria de seguir com o suporte técnico ou solicitar segunda via de fatura?,"Suporte, mas eu queria falar com um humano, pode ser?",neutro,neutro,neutro,0.01,0.99,0.0
+energia_saneamento-fala_muito-0130-t01,bateria_simulada,"Olá, bem-vindo à Energia Vital. Como posso ajudar você hoje?",oi olha minha luz acabou ontem e ninguém apareceu eu to com a geladeira cheia de carne 1 calor infernal é uma belez hein adorei ficar no escuro sem resposta nenhuma de vocês,negativo,negativo,negativo,1.0,0.0,0.0
+seguradora-neutro-0135-t25,bateria_simulada,Finalizado. Deseja algo mais?,Nao agora deu,neutro,neutro,neutro,0.03,0.97,0.0
+transporte-neutro-0124-t09,bateria_simulada,"Sem problemas, fico no aguardo.",Achei. O código é oito sete seis cinco quatro.,neutro,neutro,neutro,0.0,0.95,0.05
+transporte-monossilabico-0432-t19,bateria_simulada,Compreendo. Gostaria de falar com um atendente humano para verificar outras opções?,si,neutro,neutro,neutro,0.0,1.0,0.0
+escola-jovem_girias-0010-t03,bateria_simulada,"Olá Lucas, como posso ajudar hoje? Escolha: um, financeiro; dois, matrícula; três, suporte acadêmico.",tipo queria saber umas coisas sobre o curso de design tipo se tem carga horaria puxada,neutro,neutro,neutro,0.01,0.99,0.0
+ligabr-ura-neutro-0004,roteiro_ligabr,"De nada, senhor Marcos. Agradeço a sua ligação. Tenha um excelente dia!","Igualmente, até logo.",neutro,neutro,neutro,0.0,1.0,0.0
+varejo-apressado-0047-t25,bateria_simulada,"Claro, o prazo é de três dias úteis. Algo mais?","Não, só isso mesmo.",neutro,neutro,neutro,0.0,1.0,0.0
+ura-fala_muito-0287-t15,bateria_simulada,Aguarde na linha.,"Beleza, vou esperar.",neutro,neutro,neutro,0.01,0.99,0.0
+seguradora-monossilabico-0051-t25,bateria_simulada,Ate.,e isso,neutro,neutro,neutro,0.02,0.98,0.0
+ligabr-ura-idoso-0003-x226,roteiro_ligabr,"Exatamente. O cancelamento foi solicitado. O número do protocolo é dois mil e vinte e quatro, barra cinco um sete, barra nove três dois. Posso ajudar em algo mais hoje?","Não, Ana, muito obrigado. Você me ajudou muito, viu? Que bom que eu liguei. Tenha um bom dia.",positivo,positivo,positivo,0.0,0.02,0.98
+varejo-desconfiado_robo-0033-t01,bateria_simulada,"Olá, bem-vindo à TecnoVarejo. Como posso ajudar você hoje?","Oi. Meu pedido tá parado, quero saber onde tá.",neutro,neutro,neutro,0.13,0.87,0.0
+provedor-hesitante-0408-t07,bateria_simulada,"Obrigado, Roberto. Voce esta satisfeito com a rapidez do nosso atendimento ate agora?",otimo adorei ficar tres dias sem sina,negativo,negativo,negativo,0.78,0.03,0.19
+energia_saneamento-fala_muito-0130-t03,bateria_simulada,Sinto muito pelo transtorno. Você gostaria de verificar a previsão de retorno da energia ou falar com um atendente?,"Ah, muito obrigada pela gentileza, viu? Mas eu quero saber quando vocês vão resolver, quanto tempo demora pra equipe chegar aqui na Rua das flores, trezentos e",positivo,neutro,neutro,0.22,0.67,0.11
+condominio_imobiliaria-hesitante-0039-t09,bateria_simulada,Perfeito. Precisa de mais alguma ajuda hoje?,é talvez sobre a infiltração na cozinha,neutro,neutro,neutro,0.02,0.98,0.0
+farmacia-apressado-0316-t11,bateria_simulada,"Estamos com atraso na consulta, desculpe. Pode aguardar?","Desculpa incomodar, mas minha entregue anterior veio errada.",neutro,neutro,neutro,0.19,0.81,0.0
+ligabr-agendamento-interrompe-0007-x59,roteiro_ligabr,"Hum, pra amanhã, que é quinta-feira, dia quinze de agosto, pela manhã, eu tenho um horário entre nove e meio e meio-dia.","Ah, perfeito. Esse horário é óti...",neutro,positivo,positivo,0.0,0.17,0.83
+pizzaria-sarcastico-0071-t11,bateria_simulada,"Sim, nossa calabresa leva cebola fatiada. Algo mais em que eu possa ajudar?",Nao so isso,neutro,neutro,neutro,0.4,0.6,0.0
+pizzaria-idoso-0113-t03,bateria_simulada,"Prazer, Sr. Carlos. Deseja realizar um pedido ou verificar o status de uma entrega?",Eu queria vê quanto tempo falta pra chega minha pizza obrigado pela tenção meu filho,positivo,neutro,neutro,0.02,0.93,0.05
+condominio_imobiliaria-desconfiado_robo-0123-t15,bateria_simulada,Você prefere falar com um humano para confirmar o envio ou pode encerrar?,"Fala com um atendente logo, vai.",neutro,negativo,negativo,0.94,0.06,0.0
+ligabr-ura-idoso-0002-x224,roteiro_ligabr,Seu saldo atual é de mil duzentos e cinquenta e quatro reais e trinta e oito centavos.,Ah tá. Mil duzentos e cinquenta e quatro. Hum. Tá certo. Muito obrigado. Mas é... sabe o que é? Agora que eu lembrei eu... eu queria ver também um pagamento que eu fiz.,neutro,neutro,neutro,0.0,0.97,0.03
+ligabr-agendamento-neutro-0000,roteiro_ligabr,"Certo. Para localizarmos seu cadastro, por favor, me informe o seu nome completo e o número do seu CPF.","Claro. Meu nome é Felipe Silva Santos e meu CPF é o cento e vinte e três, quatrocentos e cinquenta e seis, setecentos e oitenta e nove, dígito zero zero.",neutro,neutro,neutro,0.0,1.0,0.0
+manual2-15,escrito_a_mao,Seu pedido foi cancelado sem custo.,"Ah, que bom, obrigada pela compreensão.",positivo,positivo,positivo,0.0,0.12,0.88
+pizzaria-sarcastico-0295-t09,bateria_simulada,"Sinto muito. Seu pedido está no endereço Rua das Flores, doze, apartamento trinta e quatro. Confere?",Sim e esse mesmo,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-segunda_via-hesitante-0000,roteiro_ligabr,"Ah, entendi. Então o novo email é joao.santos dois dois arroba email.com. Correto?",Aham.,neutro,neutro,neutro,0.0,1.0,0.0
+manual2-13,escrito_a_mao,A instalação está agendada.,"Show de bola, obrigado pela agilidade.",positivo,positivo,positivo,0.0,0.01,0.99
+servico_publico-idoso-0405-t17,bateria_simulada,Protocolo gerado. Deseja mais alguma coisa hoje?,"Não, só isso mesmo, muito obrigado.",neutro,neutro,neutro,0.0,0.97,0.03
+banco_cobranca-monossilabico-0129-t07,bateria_simulada,Certo. Qual o valor da parcela que cabe no seu orçamento?,100 reais,neutro,neutro,neutro,0.0,1.0,0.0
+pizzaria-idoso-0393-t17,bateria_simulada,Combinado. Precisa de troco para quanto?,Preciso de troco pra 100 reais,neutro,neutro,neutro,0.0,1.0,0.0
+agendamento-irritado-0440-t09,bateria_simulada,Localizei. O reparo está em análise. Gostaria de agendar a retirada?,"Sim, quero agendar para terça.",neutro,neutro,neutro,0.0,1.0,0.0
+manual-01,escrito_a_mao,O senhor deseja receber a fatura por e-mail?,Não.,neutro,neutro,neutro,0.0,1.0,0.0
+pizzaria-jovem_girias-0043-t05,bateria_simulada,Temos sim. Gostaria de realizar esse pedido agora?,"podi crer, bora.",neutro,neutro,neutro,0.0,0.71,0.29
+escola-fala_muito-0444-t07,bateria_simulada,Certo. Qual o número do seu CPF para eu acessar os dados da mensalidade?,"Ai, meu deus, deixa eu ver aqui... um dois três, quatro cinco 6, 7 oito 9, 0 0.",neutro,neutro,neutro,0.43,0.57,0.0
+manual-19,escrito_a_mao,Só um momento enquanto eu verifico.,"Tô esperando faz vinte minutos já, viu.",negativo,negativo,negativo,1.0,0.0,0.0
+escola-idoso-0080-t09,bateria_simulada,"Sim, o vencimento foi dia quinze. Deseja que eu envie o código de barras por SMS?",por favor içoseria uma maravilha,positivo,neutro,positivo,0.0,0.32,0.68
+manual2-05,escrito_a_mao,Posso ajudar em mais alguma coisa?,"Não, você foi um amor, me ajudou muito.",positivo,positivo,positivo,0.0,0.01,0.99
+varejo-hesitante-0005-t15,bateria_simulada,"Só mais um minuto, por favor.",tá bom sem problema,neutro,neutro,neutro,0.02,0.98,0.0
+seguradora-neutro-0415-t25,bateria_simulada,"Obrigado pela paciência. O sistema liberou, está tudo correto.",Que bom fico mais tranquilo,neutro,positivo,positivo,0.0,0.01,0.99
+seguradora-neutro-0359-t22,bateria_simulada,"Certo, conectando com o setor responsável.",Valeu mesmo pela ajuda.,positivo,neutro,positivo,0.0,0.44,0.56
+escola-sarcastico-0150-t01,bateria_simulada,Bem-vindo ao Instituto Prisma. Como posso ajudar você hoje?,"Oi. Olha, eu preciso resolver um problema com minha mensalidade.",neutro,neutro,neutro,0.01,0.99,0.0
+clinica-neutro-0112-t09,bateria_simulada,Peço desculpas pela confusão. Qual seria a melhor data para sua consulta?,dia dez de maio,neutro,neutro,neutro,0.0,1.0,0.0
+varejo-desconfiado_robo-0425-t11,bateria_simulada,"Com quem eu falo, para eu registrar o seu atendimento?",meu nome é roberto,neutro,neutro,neutro,0.0,1.0,0.0
+seguradora-neutro-0359-t20,bateria_simulada,"Sem problemas, aguardo.",Voltei Tô aqui,neutro,neutro,neutro,0.03,0.97,0.0
+banco_cobranca-monossilabico-0073-t01,bateria_simulada,"Olá, aqui é da CrediMax. Falo com o senhor Ricardo Souza?","Alô, é ele mesmo.",neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-agendamento-neutro-0006-x81,roteiro_ligabr,Ótimo. O técnico responsável chegará dentro desse intervalo de horário. Uma mensagem de confirmação com os detalhes do agendamento será enviada para o seu celular cadastrado. Tá bom?,"Ah, perfeito! É  Muito obrigada por toda a ajuda, moça.",positivo,positivo,positivo,0.0,0.02,0.98
+clinica-neutro-0392-t07,bateria_simulada,"Entendido. Você pode me confirmar o seu número de CPF, por favor?","É, deixa eu ver, o número é um dois três, quatro cinco seis, sete oito nove, zero zero.",neutro,neutro,neutro,0.0,1.0,0.0
+manual2-06,escrito_a_mao,A sua consulta ficou para sexta às nove.,Ótimo! Era exatamente o horário que eu queria.,positivo,positivo,positivo,0.0,0.03,0.97
+transporte-irritado-0082-t11,bateria_simulada,"Desculpe o erro, Carlos. Você quer que eu envie o bilhete pelo e-mail ou via SMS?",manda no zap,neutro,neutro,neutro,0.0,1.0,0.0
+banco_cobranca-irritado-0003-t25,bateria_simulada,Certo. Tenha um ótimo dia.,Igualmente.,neutro,neutro,neutro,0.0,1.0,0.0
+manual-03,escrito_a_mao,Seu pedido vai atrasar mais uma hora.,"Ah, que ótimo. Perfeito. Era tudo que eu precisava hoje.",negativo,negativo,negativo,1.0,0.0,0.0
+pizzaria-jovem_girias-0323-t23,bateria_simulada,Transferindo.,Ainda da aí?,neutro,neutro,neutro,0.37,0.63,0.0
+varejo-interrompe-0299-t07,bateria_simulada,"Certo, Roberto. Localizei. O ventilador está na transportadora. Você gostaria de abrir uma reclamação?","Já estou fazendo a reclamação, né? Vocês são uns inúteis mesmo, demoram uma eternidade pra entregar!",negativo,negativo,negativo,1.0,0.0,0.0
+transporte-irritado-0362-t07,bateria_simulada,Entendido. Qual o número da reserva que consta no seu bilhete?,espera deixa eu o papel aqui,neutro,neutro,neutro,0.01,0.99,0.0
+clinica-monossilabico-0308-t09,bateria_simulada,"Sem problemas. Temos terça, dia onze, no mesmo horário. Confirma?",Sim.,neutro,neutro,neutro,0.0,1.0,0.0
+provedor-apressado-0226-t03,bateria_simulada,"Certo. Para prosseguir, confirmo se falo com o senhor Ricardo Silva?","Não, é Roberta com o",neutro,neutro,neutro,0.0,1.0,0.0
+provedor-apressado-0282-t03,bateria_simulada,"Olá, Carlos. Como posso ajudar você hoje?",suporte minha interneti caiu faz três dias ótimo serviço o de vocês adorei ficar no escuro,negativo,negativo,negativo,1.0,0.0,0.0
+clinica-confuso-0098-t17,bateria_simulada,Compreendo. Gostaria de falar com um atendente humano para resolver isso?,si por favor.,neutro,neutro,neutro,0.0,1.0,0.0
+pizzaria-fala_muito-0309-t15,bateria_simulada,"Certo, seu pedido chegará em cinquenta minutos. Tenha uma boa noite.",Valeu pra você também,neutro,neutro,neutro,0.0,1.0,0.0
+seguradora-monossilabico-0443-t13,bateria_simulada,Entendo. Gostou do nosso atendimento ágil hoje?,maravilhos uma hora esperanu,negativo,negativo,negativo,0.86,0.04,0.1
+varejo-hesitante-0117-t13,bateria_simulada,Perfeito. Deseja registrar uma reclamação sobre o atraso ou está tudo bem?,"Ah, hã, acho melhor deixar pra outro dia, não tô com paciência agora.",neutro,negativo,negativo,0.98,0.02,0.0
+varejo-desconfiado_robo-0313-t07,bateria_simulada,"Obrigada. Esse monitor tem filtro de luz azul, posso te ajudar com mais alguma dúvida técnica sobre ele?",ele funciona bem em tela curva ou só na plana,neutro,neutro,neutro,0.0,1.0,0.0
+manual-24,escrito_a_mao,"Posso confirmar o seu nome, Maria Aparecida?","Isso, isso mesmo.",neutro,neutro,neutro,0.0,1.0,0.0
+clinica-irritado-0182-t01,bateria_simulada,Bem-vindo a MedClinic. Com quem eu falo?,"É o Carlos Alberto. Olha, já é a terceira vez que ligo hoje.",neutro,negativo,negativo,0.93,0.07,0.0
+escola-sarcastico-0318-t01,bateria_simulada,"Olá, bem-vindo ao Instituto Acadêmico Prisma. Como posso ajudar?",oi eu preciso ver uma coisa sobre o meu boleta que nã chegou,neutro,neutro,neutro,0.05,0.95,0.0
+farmacia-interrompe-0400-t01,bateria_simulada,"Bem-vindo a Farmacia Bem-Estar. Com quem eu falo, por favor?","E o Mario, mas eu quero saber se o remedio de pressao acabou ai na loja.",neutro,neutro,neutro,0.01,0.99,0.0
+escola-idoso-0024-t15,bateria_simulada,"Claro, disse que sua senha foi redefinida para '123'. Tudo certo agora?","Ah, agora sim! Está tudo ótimo, muito obrigado pela paciência.",positivo,positivo,positivo,0.0,0.1,0.9
+seguradora-monossilabico-0275-t23,bateria_simulada,"Até logo, senhor.",hum,neutro,neutro,neutro,0.01,0.99,0.0
+seguradora-neutro-0135-t11,bateria_simulada,São até três dias úteis. Mais alguma coisa?,"Ótimo, adorei ficar dias sem cobertura enquanto o sistema de falha.",negativo,negativo,negativo,1.0,0.0,0.0
+manual-27,escrito_a_mao,Seu boleto foi enviado por SMS.,Uhum.,neutro,neutro,neutro,0.0,1.0,0.0
+servico_publico-jovem_girias-0447-t21,bateria_simulada,"Encaminhando. Por favor, aguarde alguns instantes na linha.","Suave, esperar.",neutro,neutro,neutro,0.16,0.81,0.03
+varejo-apressado-0159-t23,bateria_simulada,"Está tudo certo com a garantia, deseja mais algo?","Não, valeu.",neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-segunda_via-calado-0000,roteiro_ligabr,Precisa de mais alguma coisa? Alguma outra informação?,Não.,neutro,neutro,neutro,0.0,1.0,0.0
+manual2-17,escrito_a_mao,Posso confirmar a entrega para hoje à tarde?,"Pode sim, ótimo, vou estar em casa.",positivo,neutro,neutro,0.0,0.61,0.39
+farmacia-hesitante-0274-t15,bateria_simulada,Entendido. Precisa de mais alguma informação?,"Não, ta bom, obrigado.",neutro,neutro,neutro,0.0,1.0,0.0
+clinica-monossilabico-0196-t17,bateria_simulada,"Ok. O sistema demorou um pouco, mas agendamos para amanhã às três. Algo mais?",ótimo adoro esperar tanto,negativo,negativo,negativo,1.0,0.0,0.0
+pizzaria-sarcastico-0295-t19,bateria_simulada,Obrigado pelo contato. Até mais.,tchal,neutro,neutro,neutro,0.17,0.82,0.01
+manual-23,escrito_a_mao,Seu plano atual é o de 300 mega.,"Hum, tá. E o de 500 quanto fica?",neutro,neutro,neutro,0.0,1.0,0.0
+energia_saneamento-fala_muito-0466-t13,bateria_simulada,Perguntei a que horas a energia acabou.,Foi por volta das dez e meia da manhã,neutro,neutro,neutro,0.0,1.0,0.0
+agendamento-neutro-0370-t23,bateria_simulada,Até logo.,Obrigado,neutro,neutro,neutro,0.0,0.99,0.01
+escola-sarcastico-0150-t15,bateria_simulada,"Certo. Posso confirmar o parcelamento em doze vezes, Ricardo?",Pode confirmar sim que beleza de juros em,negativo,neutro,positivo,0.0,0.45,0.55
+ligabr-agendamento-neutro-0003-x71,roteiro_ligabr,"Entendi. Tenho algumas opções de datas e horários disponíveis. Para essa semana, tenho na quarta-feira, dia vinte e três, no período da manhã, entre oito e meio-dia. Ou na quinta-feira, dia vinte e quatro, no período da tarde, entre uma e cinco da tarde.",Hum... Quinta-feira de tarde seria ótimo pra mim.,neutro,neutro,neutro,0.0,0.74,0.26
+condominio_imobiliaria-hesitante-0319-t07,bateria_simulada,Compreendido. Você também está ligando para relatar algum problema na unidade?,"Sim, a torneira do prédio, hã, vaza há dias. Ótimo, né? Adorei ter inundação no hall.",negativo,negativo,negativo,1.0,0.0,0.0
+seguradora-neutro-0359-t06,bateria_simulada,Entendido. Qual o modelo do seu carro?,É um Palio prata ano dois mil e doze,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-ura-interrompe-0003-x231,roteiro_ligabr,"Sim, a remoção do  pacote já foi efetuada e confirmada no sistema. Não haverá novas cobranças.","Perfeito. Era isso que eu precisava. Muito obrigado, Fabiana.",positivo,positivo,positivo,0.0,0.16,0.84
+ura-jovem_girias-0189-t19,bateria_simulada,Perfeito. O protocolo foi enviado. Algo mais?,Valeu tchau,neutro,neutro,neutro,0.0,1.0,0.0
+clinica-irritado-0406-t03,bateria_simulada,"Sinto muito por isso. Para verificar, qual seria o seu nome completo?",Ricardo Menezes E vê se resolve logo isso agora,neutro,negativo,negativo,1.0,0.0,0.0
+provedor-apressado-0170-t23,bateria_simulada,"Concluído. Pode desligar agora, tenha uma ótima semana!","Valeu, tchau.",neutro,neutro,neutro,0.0,1.0,0.0
+condominio_imobiliaria-apressado-0137-t19,bateria_simulada,Perfeito. Tenha um excelente dia. Tchau.,Tchau,neutro,neutro,neutro,0.0,1.0,0.0
+agendamento-neutro-0314-t21,bateria_simulada,"Aguarde um momento enquanto finalizo seu protocolo, tudo bem?",opa da bom,neutro,neutro,neutro,0.02,0.92,0.06
+manual2-19,escrito_a_mao,Mais alguma coisa?,"Não, só agradecer mesmo. Vocês sempre me atendem super bem.",positivo,positivo,positivo,0.0,0.02,0.98
+clinica-irritado-0462-t07,bateria_simulada,"De nada. Confirme para mim, por favor, se o cadastro está no endereço da Rua das Flores?","si, mas é que eu me mudei, então pode ser na unidade do centro agora?",neutro,neutro,neutro,0.0,1.0,0.0
+varejo-interrompe-0131-t19,bateria_simulada,Ótimo. Mais alguma coisa?,Só isso mesmo.,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-pedido-hesitante-0002-x159,roteiro_ligabr,"Ok, cartão de crédito. Uma máquina será levada. Seu pedido deve chegar em trinta a quarenta minutos. Agradecemos a preferência!","Tá bom. Muito, muito obrigado. Boa noite.",positivo,neutro,neutro,0.0,0.66,0.34
+escola-sarcastico-0318-t09,bateria_simulada,Enviado com sucesso. Precisa de mais alguma ajuda hoje?,Desculpa incomodar mas o site de vocês ta fora do ar faz três dias que maravilha atendimento,negativo,negativo,negativo,0.91,0.07,0.02
+servico_publico-sarcastico-0307-t21,bateria_simulada,"Pronto, registrado. Algo mais?",não pode desligar,neutro,neutro,neutro,0.29,0.71,0.0
+escola-sarcastico-0094-t21,bateria_simulada,"Obrigado pelo contato, tenha um bom dia.",Adeus.,neutro,neutro,neutro,0.0,1.0,0.0
+transporte-irritado-0306-t11,bateria_simulada,"Sinto muito pelo transtorno, Roberto. Você já verificou se há vagas para a data desejada?",Entrei no site vi que tem assento sobrando não consigo confirmar,neutro,neutro,neutro,0.13,0.87,0.0
+varejo-desconfiado_robo-0145-t13,bateria_simulada,"Perfeito, agendado. Alguma dúvida sobre garantia de produto?","Não, nada disso.",neutro,neutro,neutro,0.0,1.0,0.0
+seguradora-irritado-0093-t07,bateria_simulada,Compreendo. Gostaria de seguir com o status da vistoria ou quer cancelar sua apólice?,eu quer falar com alguém que realmente resolva esse problema tem um humano aí,neutro,negativo,negativo,0.97,0.03,0.0
+energia_saneamento-fala_muito-0130-t05,bateria_simulada,Pode me confirmar o seu CPF para prosseguirmos com o chamado da Rua das Flores?,"É um, 2, três, 4, cinto, seis, 7, oito, novo, 0, 1.",neutro,neutro,neutro,0.0,1.0,0.0
+farmacia-interrompe-0456-t15,bateria_simulada,Ótimo. O valor total ficou trinta e cinco reais. Podemos finalizar?,espera e a,neutro,neutro,neutro,0.15,0.85,0.0
+provedor-apressado-0394-t23,bateria_simulada,Perfeito. Mais alguma dúvida?,nã obrigada,neutro,neutro,neutro,0.0,1.0,0.0
+agendamento-irritado-0160-t07,bateria_simulada,"Sem problemas, fico no aguardo. Já encontrou o documento?",pode repeti a pergunta sobre o orario,neutro,neutro,neutro,0.0,1.0,0.0
+varejo-apressado-0159-t15,bateria_simulada,Transferindo. Pode aguardar um instante na linha?,"Tá bom, vou ver aqui.",neutro,neutro,neutro,0.06,0.94,0.0
+condominio_imobiliaria-hesitante-0095-t09,bateria_simulada,"Sinto muito, não posso alterar valores. Gostaria de registrar uma reclamação sobre o valor ou falar com suporte?","podi ser reclamações então, porque o interfone ta quebrado. Ótimo, adorei ficar três",negativo,negativo,negativo,1.0,0.0,0.0
+agendamento-confuso-0132-t03,bateria_simulada,Sinto muito. Gostaria de agendar uma visita técnica ou verificar status de conserto existente?,"queria marcar um orario, pode ser?",neutro,neutro,neutro,0.0,1.0,0.0
+pizzaria-sarcastico-0015-t01,bateria_simulada,"Bem-vindo à Pizzaria Sabor Real. Com quem eu falo, por gentileza?",E o George,neutro,neutro,neutro,0.0,1.0,0.0
+banco_cobranca-neutro-0269-t01,bateria_simulada,"Olá, aqui é o assistente virtual da CrediLeste. Com quem eu falo?","Oi, é o Roberto Silva.",neutro,neutro,neutro,0.0,1.0,0.0
+manual-11,escrito_a_mao,O valor da sua fatura é de trezentos e vinte reais.,"Trezentos e vinte? Mês passado foi cento e oitenta, isso tá errado.",neutro,negativo,negativo,0.97,0.03,0.0
+transporte-confuso-0334-t19,bateria_simulada,Perfeito. Posso te ajudar em algo mais?,nao ta otimo obrigado,neutro,neutro,neutro,0.38,0.6,0.02
+energia_saneamento-sarcastico-0172-t03,bateria_simulada,"Sinto muito por isso. Por favor, me informe o CPF do titular para localizarmos o endereço.",anote aí um dois três cinco seis sete oito nove zero zero,neutro,neutro,neutro,0.0,1.0,0.0
+manual-30,escrito_a_mao,Seu pagamento foi identificado.,"Ufa, graças a Deus. Tava preocupado.",positivo,positivo,positivo,0.0,0.0,1.0
+ligabr-livre-neutro-0003-x146,roteiro_ligabr,"Oi João, tudo bem com você?","Oi Ana, tudo ótimo e você? Como tá por aí?",neutro,neutro,neutro,0.0,0.97,0.03
+servico_publico-fala_muito-0209-t17,bateria_simulada,Agendado para as duas da tarde de segunda-feira. Algo mais?,"Na verdade, mudei de ideia, prefiro pela pó de trocar?",neutro,neutro,neutro,0.01,0.99,0.0
+agendamento-neutro-0314-t19,bateria_simulada,"Certo. Tenha um bom dia, Sr. Salis.",chau.,neutro,neutro,neutro,0.0,1.0,0.0
+manual2-11,escrito_a_mao,Deseja avaliar o atendimento de hoje?,Nota dez. Atendimento excelente.,positivo,positivo,positivo,0.0,0.0,1.0
+farmacia-interrompe-0176-t09,bateria_simulada,A taxa é fixa em cinco reais. Podemos fechar o pedido ou você tem outra...,"Pode fechar, tá ótimo.",neutro,neutro,neutro,0.0,0.93,0.07
+seguradora-confuso-0345-t13,bateria_simulada,Perfeito. Você pode me confirmar o final do seu CPF para validar?,O final ah são os número quatro dois um,neutro,neutro,neutro,0.0,1.0,0.0
+servico_publico-sarcastico-0027-t21,bateria_simulada,Precisa de ajuda com iluminação agora?,"num quero não, obrigado.",neutro,neutro,neutro,0.0,1.0,0.0
+transporte-neutro-0292-t11,bateria_simulada,"Temos disponibilidade. O sistema está um pouco lento hoje, peço desculpas. Deseja prosseguir?","Ótimo, adorei esse tempão esperando o sistema processar, né?",negativo,negativo,negativo,1.0,0.0,0.0
+pizzaria-sarcastico-0127-t15,bateria_simulada,"Certo, agradecemos o contato. Tenha uma boa noite.",tanto faz chau,neutro,neutro,neutro,0.05,0.95,0.0
+banco_cobranca-confuso-0255-t03,bateria_simulada,"Sr. Roberto, estou ligando para tratar de um assunto pendente em sua conta, você prefere falar sobre...","Que pendência? num to entendendo na, que história é essa?",neutro,neutro,neutro,0.38,0.62,0.0
+farmacia-desconfiado_robo-0078-t09,bateria_simulada,"Sim, Carlos. Confirma o endereço Rua das Flores, trezentos e doze?",Não na verdade é no número quatrocentos e cinco,neutro,neutro,neutro,0.01,0.99,0.0
+seguradora-irritado-0093-t21,bateria_simulada,Entendido. Tenha um bom dia.,já vou,neutro,neutro,neutro,0.01,0.99,0.0
+varejo-apressado-0215-t23,bateria_simulada,Até logo.,chau,neutro,neutro,neutro,0.0,1.0,0.0
+clinica-irritado-0014-t13,bateria_simulada,Compreendo. Gostaria de falar com um humano para cancelar ou resolver outra coisa?,"Sim, passa pra um atendente logo.",neutro,negativo,negativo,0.93,0.07,0.0
+farmacia-interrompe-0120-t09,bateria_simulada,Obrigado. O pedido foi postado ontem. Você gostaria de falar com um atendente agora?,não eu que agradeço o ótimo serviço de me deixar,positivo,neutro,positivo,0.39,0.21,0.4
+transporte-irritado-0026-t17,bateria_simulada,Certo. Posso te ajudar com algo mais ou deseja encerrar?,desculpa incomodar mas se nao resolver logo eu vou acaba calcelando tudo,negativo,negativo,negativo,1.0,0.0,0.0
+farmacia-desconfiado_robo-0414-t19,bateria_simulada,Obrigado por contatar a Vida Leve. Tenha um bom dia.,tchau bom dia,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-ura-interrompe-0004,roteiro_ligabr,"Localizei aqui. O CPF que consta para o seu cadastro é zero um dois ponto três quatro cinco ponto seis sete oito traço nove zero, confere?","Isso, confere. Exatamente.",neutro,neutro,neutro,0.0,1.0,0.0
+clinica-neutro-0392-t05,bateria_simulada,"Certo, Roberto. Você prefere receber por e-mail ou retirar aqui na clínica?",Ah muito obrigado pela atenção prefiro por e-mail,positivo,neutro,positivo,0.0,0.33,0.67
+banco_cobranca-confuso-0255-t25,bateria_simulada,"Certo, agradeço o contato. Tenha um bom dia.","Valeu, obrigado.",neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-ura-apressado-0000,roteiro_ligabr,"A previsão é que o serviço seja restabelecido em até duas horas, senhor.",Duas horas? Isso é muito tempo! Não tem como agilizar?,negativo,negativo,negativo,1.0,0.0,0.0
+escola-sarcastico-0262-t19,bateria_simulada,Até logo.,Tchau.,neutro,neutro,neutro,0.0,1.0,0.0
+transporte-irritado-0418-t07,bateria_simulada,"Entendi. Pode me informar o número do seu bilhete, por favor?",Dois cinco nove um sete,neutro,neutro,neutro,0.0,1.0,0.0
+clinica-neutro-0112-t03,bateria_simulada,"Certo, é para clínico geral ou especialista? Digite ou diga: um, clínico; dois, especialista.","Ah, eu quer médico especialista.",neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-agendamento-hesitante-0007,roteiro_ligabr,"Verificando... Sim, temos disponibilidade. Então, agendado para a próxima quarta-feira, vinte e cinco de maio, período da tarde, entre quatorze horas e dezessete horas. Confirma?","Sim, sim, perfeito. Muito obrigada, viu?",positivo,positivo,positivo,0.0,0.18,0.82
+varejo-apressado-0103-t17,bateria_simulada,"Por favor, não desligue.",Que rápido,neutro,neutro,neutro,0.35,0.37,0.28
+manual-07,escrito_a_mao,Pode me informar o CPF do titular?,"Com todo respeito, é a terceira vez que eu passo o meu CPF nessa ligação.",negativo,negativo,negativo,1.0,0.0,0.0
+energia_saneamento-sarcastico-0172-t07,bateria_simulada,"Perfeito, Ricardo. Gostaria de verificar alguma conta pendente também?",Não mas aliás essa tacha de lixo na fatura é um rubo né,negativo,negativo,negativo,0.96,0.04,0.0
+manual2-09,escrito_a_mao,Temos a pizza de calabresa com borda recheada.,"Hum, adoro! Vou querer essa.",positivo,positivo,positivo,0.0,0.02,0.98
+escola-fala_muito-0220-t09,bateria_simulada,"Verifiquei aqui. Houve uma alteração na grade, mas gostaria de falar com um atendente humano agora?",sim por favor me passa pra alguém porque é ótimo adorei ver esse aumento sem aviso prévio na minha fatura,negativo,negativo,negativo,1.0,0.0,0.0
+provedor-apressado-0058-t05,bateria_simulada,"Entendido, Ricardo. Você já reiniciou o seu roteador da tomada?","Já tirei da energia dez vezes, continua igual, não muda nada.",neutro,negativo,negativo,0.75,0.25,0.0
+ligabr-ura-hesitante-0001,roteiro_ligabr,"De nada, Otávio. Agradeço a preferência. Mais alguma coisa em que eu possa te ajudar hoje?","Não, não, só, só isso mesmo. Muito obrigado.",positivo,neutro,neutro,0.0,0.95,0.05
+energia_saneamento-jovem_girias-0424-t19,bateria_simulada,Até logo.,Alô,neutro,neutro,neutro,0.0,1.0,0.0
+transporte-neutro-0404-t01,bateria_simulada,"Olá, bem-vindo à Viação Rota Segura. Com quem eu falo, por favor?",Oi e o Carlos Mendes,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-livre-fala_muito-0005,roteiro_ligabr,"Ah tá bom, entendi. Então é duzentos e dois. Certo. Deixa eu corrigir aqui  duzentos e dois. Pronto. Conferido. Obrigada Camila!","De nada! E olha, essa semana vai ser tão louca que eu acho que a gente tem que comemorar meu projeto antes da viagem, não acha? Tipo, um jantarzinho no nosso lugar favorito, ou até um churrasco lá em casa.",positivo,positivo,positivo,0.0,0.12,0.88
+ligabr-livre-fala_muito-0007,roteiro_ligabr,"Que bom que eu posso ajudar! Pode contar comigo pro bolo de fubá. E pra ir na festa, claro.","Mas então, me conta, e como que estão as coisas por aí? Você foi viajar também no feriado?",neutro,neutro,neutro,0.0,0.98,0.02
+ligabr-livre-fala_muito-0003,roteiro_ligabr,"Oi Clara, tudo bem? Que bom que você ligou! Como é que estão as coisas por aí?","Aí eu atendi e era a minha antiga chefe, a dona Lúcia, do emprego lá da agência de publicidade que eu trabalhei há uns cinco anos atrás, você lembra? Aquela que era super exigente mas um amor de pessoa e que a gente sempre se dava super bem, ela tava me procurando pra uma proposta de trabalho, acredita?",neutro,positivo,positivo,0.0,0.08,0.92
+servico_publico-sarcastico-0419-t13,bateria_simulada,Poderia continuar o número do CPF?,"Cinco cinco três, sete sete um, dois dois.",neutro,neutro,neutro,0.0,1.0,0.0
+manual-18,escrito_a_mao,Só um momento enquanto eu verifico.,Tá.,neutro,neutro,neutro,0.01,0.99,0.0
+ligabr-ura-idoso-0004,roteiro_ligabr,"Bem-vindo à Central de Atendimento Planeta Azul. Para serviços bancários, digite um ou diga 'banco'. Para seguros, digite dois ou diga 'seguros'. Para investimentos, digite três ou diga 'investimentos'.","Ah sim  ahn eu queria ver uma coisa de  ahn seguro, por favor.",neutro,neutro,neutro,0.0,1.0,0.0
+transporte-irritado-0362-t17,bateria_simulada,Processando... pronto. Alguma outra dúvida sobre sua nova passagem?,Não só quero que isso pare de dá erro,negativo,negativo,negativo,0.94,0.06,0.0
+manual-06,escrito_a_mao,"Bom dia, Central da Fibra, em que posso ajudar?","Alô, bom dia, eu queria ver a segunda via da conta.",neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-segunda_via-idoso-0004-x207,roteiro_ligabr,"De nada, senhor Jorge. A segunda via da sua fatura foi enviada para o e-mail informado. O senhor deve recebê-la em alguns minutos. Há algo mais em que eu possa ajudar?","Não, minha filha. Por hoje é só. Muito obrigado, viu? Tenha um bom dia, ou melhor, uma boa tarde já, né?",positivo,neutro,neutro,0.0,0.83,0.17
+manual-04,escrito_a_mao,Posso ajudar em mais alguma coisa?,"Não, obrigado, era só isso mesmo.",neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-livre-idoso-0002-x118,roteiro_ligabr,"Sim, ele conseguiu! Finalmente. Depois de umas idas e vindas na concessionária.",Que bom!,neutro,positivo,positivo,0.0,0.06,0.94
+banco_cobranca-confuso-0367-t23,bateria_simulada,Precisa de ajuda com mais alguma dúvida sobre nossas taxas?,quer falar com uma pessoa agora.,neutro,neutro,neutro,0.2,0.8,0.0
+energia_saneamento-sarcastico-0116-t17,bateria_simulada,"Tchau, conte conosco.",Espero que funcione,neutro,neutro,neutro,0.47,0.53,0.0
+ura-idoso-0035-t21,bateria_simulada,Perfeito. Precisa de mais algum auxílio hoje?,não só isso muito obrigado pela ajuda,positivo,neutro,positivo,0.0,0.44,0.56
+agendamento-irritado-0440-t15,bateria_simulada,O serviço fica em cento e cinquenta reais. Pode ser?,Pode ser mas se atrasa eu canelo tudo,negativo,neutro,negativo,0.68,0.32,0.0
+ligabr-agendamento-hesitante-0002,roteiro_ligabr,"De nada, Ana Clara. Tenha um excelente dia!","Igualmente, tchau.",neutro,neutro,neutro,0.0,1.0,0.0
+banco_cobranca-irritado-0115-t13,bateria_simulada,"Perguntei se posso ajudar em algo mais, ou se quer falar com um atendente humano?",Falar com humanos.,neutro,neutro,neutro,0.01,0.99,0.0
+provedor-desconfiado_robo-0044-t01,bateria_simulada,"Olá, bem-vindo à ConectaNet. Como posso ajudar com sua conexão hoje?",Olha minha internet caiu faz três dia ótimo adorei ficar sem sinal parabéns pelo serviço,negativo,negativo,negativo,1.0,0.0,0.0
+seguradora-neutro-0303-t01,bateria_simulada,"Olá, bem-vindo à Seguro Total. Com quem eu falo?","Oi, é o Roberto, Roberto Silva.",neutro,neutro,neutro,0.0,1.0,0.0
+clinica-irritado-0350-t19,bateria_simulada,"Com licença, senhor, gostaria de encerrar?","Sim, encerra.",neutro,neutro,neutro,0.0,1.0,0.0
+transporte-neutro-0068-t09,bateria_simulada,"A alteração foi feita, mas o sistema ficou fora do ar por dez minutos, peço desculpas.","Ótimo, adorei ficar esse tempo parado esperando, muito bom.",negativo,negativo,negativo,1.0,0.0,0.0
+servico_publico-idoso-0125-t01,bateria_simulada,"Olá, aqui é o atendimento da Prefeitura de Porto Verde. Com quem eu falo?","Oi, bom dia, sou eu, o senhor Sebastião Cardoso.",neutro,neutro,neutro,0.0,1.0,0.0
+pizzaria-sarcastico-0407-t19,bateria_simulada,Entendo sua frustração. Deseja registrar uma reclamação oficial ou prefere deixar pra lá?,Não quero mais nada brigado,neutro,negativo,negativo,0.86,0.14,0.0
+transporte-irritado-0194-t01,bateria_simulada,"Olá, bem-vindo à Viação Rota Segura. Como posso ajudar você hoje?",alô é que o a minha ta toda errada e eu já liguei ontem,neutro,negativo,negativo,0.88,0.12,0.0
+manual2-12,escrito_a_mao,Já aprovei o seu parcelamento.,Que alívio. Muito obrigado mesmo.,positivo,positivo,positivo,0.0,0.0,1.0
+transporte-irritado-0306-t15,bateria_simulada,Para qual data você quer mudar a passagem?,Dia viente de novembro,neutro,neutro,neutro,0.0,1.0,0.0
+banco_cobranca-monossilabico-0073-t13,bateria_simulada,Tivemos uma falha no sistema ontem. Peço desculpas. Tudo bem?,Ótimo adorei ficar sem istema,negativo,negativo,negativo,1.0,0.0,0.0
+servico_publico-fala_muito-0097-t09,bateria_simulada,Corrigido. Gostaria de saber o valor do imposto ou a data de vencimento?,valor,neutro,neutro,neutro,0.0,1.0,0.0
+manual2-01,escrito_a_mao,Consegui um desconto de vinte por cento para o senhor.,"Sério? Nossa, que ótimo, muito obrigado!",positivo,positivo,positivo,0.0,0.01,0.99
+agendamento-irritado-0384-t05,bateria_simulada,Entendido. Qual o seu nome completo para localizar o cadastro?,Ricardo de Souza,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-segunda_via-fala_muito-0002,roteiro_ligabr,"Certo, senhor Mário. Só um momento, por favor, enquanto eu localizo a sua fatura.  Encontrei. A fatura do mês de abril no valor de duzentos e quarenta e cinco reais e trinta e oito centavos, com vencimento para hoje, cinco de maio, está correta?",Isso.,neutro,neutro,neutro,0.0,1.0,0.0
+banco_cobranca-monossilabico-0409-t03,bateria_simulada,"Perdão, Ricardo. Para prosseguir, em qual destes assuntos posso te ajudar hoje?",bolero,neutro,neutro,neutro,0.0,1.0,0.0
+banco_cobranca-monossilabico-0241-t05,bateria_simulada,"Certo, o valor atualizado é mil e duzentos reais. Posso enviar para o seu e-mail?",Pode,neutro,neutro,neutro,0.0,1.0,0.0
+clinica-monossilabico-0252-t09,bateria_simulada,"Entendido. Caso precise cancelar este exame amanhã, você nos avisa com antecedência?",aviso sim,neutro,neutro,neutro,0.0,1.0,0.0
+agendamento-confuso-0188-t07,bateria_simulada,"Entendo. Qual o seu nome completo, por favor?",É Roberto da Silva.,neutro,neutro,neutro,0.0,1.0,0.0
+pizzaria-jovem_girias-0155-t25,bateria_simulada,"Ok, gostaria de falar com um atendente agora?",não precisa não da ótimo,neutro,neutro,neutro,0.0,0.9,0.1
+energia_saneamento-idoso-0158-t19,bateria_simulada,Disponha. Deseja algo mais ou podemos encerrar?,Não só isso por hoje muito obrigado,neutro,neutro,neutro,0.0,0.99,0.01
+ligabr-segunda_via-neutro-0004,roteiro_ligabr,"Um momento, por favor...  Senhor Marcos, com o CPF informado, não estou encontrando nenhuma conta associada. É... esse CPF é o do titular mesmo?","Puxa, mas é o meu CPF. A conta está no meu nome, eu moro na rua das Gardênias, número cento e cinquenta.",neutro,neutro,neutro,0.4,0.6,0.0
+ligabr-agendamento-neutro-0005,roteiro_ligabr,"Certo. Pra eu poder te ajudar, qual o seu nome completo, por favor, e o endereço da instalação?","Meu nome é Carlos Alberto Fonseca. O endereço é Rua das Acácias, número trezentos e quarenta e cinco, apartamento cento e dois, no bairro dos Pássaros, aqui em Vila Serena.",neutro,neutro,neutro,0.0,1.0,0.0
+transporte-neutro-0348-t13,bateria_simulada,Compreendido. Precisa de mais alguma informação sobre bagagens ou algo mais?,So isso por enquanto obrigado,neutro,neutro,neutro,0.0,1.0,0.0
+manual2-04,escrito_a_mao,"Pronto, a sua linha já foi desbloqueada.","Ah, graças a Deus! Voltou aqui, tá funcionando.",positivo,positivo,positivo,0.0,0.0,1.0
+ligabr-livre-neutro-0000,roteiro_ligabr,"Ah, que bom então. Então tá fechado pra gente se encontrar lá nesse dia.","Pera, pera um minutinho Clara. Você disse vinte e três de maio, né?",neutro,neutro,neutro,0.14,0.86,0.0
+energia_saneamento-idoso-0326-t17,bateria_simulada,Poderia repetir o que disse?,Disse tchau.,neutro,neutro,neutro,0.0,1.0,0.0
+clinica-irritado-0462-t23,bateria_simulada,Tenha um bom dia e agradecemos o contato.,Bom dia,neutro,neutro,neutro,0.0,1.0,0.0
+farmacia-desconfiado_robo-0134-t09,bateria_simulada,"Obrigado, Carlos. Qual o seu CPF para confirmar a consulta?",É zero cinco quatro três nove oito dois sete seis zero zero,neutro,neutro,neutro,0.0,1.0,0.0
+ura-fala_muito-0063-t05,bateria_simulada,"Certo, entendi. Pode me confirmar o número do seu CPF por favor?","Ah, claro, é zero dois cinco, quatro sete dois, um um quatro,",neutro,neutro,neutro,0.0,1.0,0.0
+ura-jovem_girias-0021-t19,bateria_simulada,"Obrigado pelo contato, tenha um bom dia.",Valeu.,neutro,neutro,neutro,0.0,1.0,0.0
+escola-idoso-0024-t07,bateria_simulada,Agradeço. O senhor gostaria de receber este boleto por e-mail ou prefere o código de barras agora?,ah muito obrigado pela ajuda vc e muito gentil eu prefiro o codigo de barras por favor,positivo,positivo,positivo,0.0,0.0,1.0
+agendamento-neutro-0426-t05,bateria_simulada,"Entendi. Pode me informar o número da ordem de serviço, por favor?","Espera aí, eu pegar o papel aqui. É sete, quatro, nove, dois.",neutro,neutro,neutro,0.01,0.99,0.0
+clinica-irritado-0014-t17,bateria_simulada,"Sim, ele ira te auxiliar em tudo. Alguma duvida antes?",Nao,neutro,neutro,neutro,0.0,1.0,0.0
+transporte-confuso-0054-t13,bateria_simulada,Certo. Qual seria a nova data desejada?,dia doze de novembro,neutro,neutro,neutro,0.0,1.0,0.0
+varejo-apressado-0047-t23,bateria_simulada,"Tchau, disponha.","Pera, esqueci de perguntar o prazo.",neutro,neutro,neutro,0.06,0.94,0.0
+transporte-neutro-0404-t05,bateria_simulada,Certo. Qual é o destino e a data da sua viagem?,vou para curitiba dia vinte e cinco de,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-agendamento-calado-0006,roteiro_ligabr,"Ok. Temos um horário com a doutora Clara Martins na próxima terça-feira, dia vinte e três de maio, às dez e meia da manhã. Serviria para o senhor?",Sim.,neutro,neutro,neutro,0.0,1.0,0.0
+banco_cobranca-irritado-0171-t03,bateria_simulada,Peço perdão pela falha. O senhor está ligando para tratar de qual assunto hoje?,quer resolver essa cobrança indevida mas preciso de alguém que realmente resolva,neutro,negativo,negativo,0.88,0.12,0.0
+escola-idoso-0360-t11,bateria_simulada,Sem problemas. Posso ajudar com algo mais ou podemos encerrar?,pó de encerrar está bom depois eu vejo isto com calma ela,neutro,neutro,neutro,0.06,0.93,0.01
+manual-13,escrito_a_mao,Qual o melhor horário para a visita?,"Qualquer um, tanto faz.",neutro,neutro,neutro,0.0,1.0,0.0
+agendamento-irritado-0160-t15,bateria_simulada,"Agendamento realizado. Precisa de mais alguma coisa, Roberto?","Não, só iço mesmo, obrigado.",neutro,neutro,neutro,0.0,1.0,0.0
+clinica-neutro-0112-t17,bateria_simulada,Ótimo. Posso ajudar com algo mais antes de finalizar?,desculpa incomodar mas a espera no tele tava bem longa,negativo,negativo,negativo,0.9,0.1,0.0
+servico_publico-sarcastico-0419-t15,bateria_simulada,Obrigada. Deseja imprimir a guia atualizada?,desejo,neutro,neutro,neutro,0.0,1.0,0.0
+banco_cobranca-monossilabico-0297-t11,bateria_simulada,"Certo. Aproveitando, o serviço de mensagens está funcionando bem?",Ótimo adorei ficar três dias sem cesso ao salto,negativo,negativo,negativo,0.82,0.03,0.15
+pizzaria-idoso-0113-t01,bateria_simulada,"Bem-vindo à Forno da Nonna. Com quem eu falo, por gentileza?","Oi, alô? Ah, é o Carlos, Carlos Eduardo da Silva.",neutro,neutro,neutro,0.01,0.99,0.0
+ura-jovem_girias-0413-t11,bateria_simulada,Sinto muito por isso. Há quanto tempo você está sem sinal?,"Ótimo, adorei ficar três dias",negativo,negativo,negativo,1.0,0.0,0.0
+banco_cobranca-neutro-0213-t15,bateria_simulada,Perfeito. Posso te ajudar com mais alguma coisa?,Não tá ótima.,neutro,neutro,negativo,0.68,0.31,0.01
+ura-sarcastico-0217-t01,bateria_simulada,"Olá, bem-vindo à ConectaTel. Como posso te ajudar hoje?",Oi alô queria ver meu sinal que tá um lixo faz três dia que maravilha né,negativo,negativo,negativo,0.99,0.01,0.0
+provedor-desconfiado_robo-0156-t03,bateria_simulada,"Prazer, Sr. Alberto, como posso ajudar hoje? Escolha: 1 financeiro, 2 suporte.",Primeiro não é aberto é Roberto com R de rato,neutro,neutro,neutro,0.46,0.54,0.0
+ligabr-livre-calado-0004,roteiro_ligabr,"Legal! Aí a gente podia se encontrar lá no Shopping Avenida, é... umas três e meia, que o filme começa às quatro. Que que você acha?",Tá.,neutro,neutro,neutro,0.0,1.0,0.0
+seguradora-neutro-0247-t05,bateria_simulada,"Entendi, Roberto. Você está em um local seguro no momento?","Tô no acostamento dutra, é perigoso.",neutro,negativo,negativo,0.82,0.18,0.0
+transporte-confuso-0334-t15,bateria_simulada,Entendido. Você já sabe o horário ou quer que eu consulte os disponíveis?,"Consulta pra mim, por favor.",neutro,neutro,neutro,0.0,1.0,0.0
+manual-21,escrito_a_mao,"Para cancelar, preciso confirmar alguns dados.","Eu quero cancelar sim, não aguento mais esse serviço.",negativo,negativo,negativo,1.0,0.0,0.0
+seguradora-confuso-0345-t15,bateria_simulada,Confirmado. Tenha um excelente dia. Até logo!,obrigado tchau,neutro,neutro,neutro,0.0,1.0,0.0
+agendamento-confuso-0076-t07,bateria_simulada,Localizei. O aparelho está em reparo. Você gostaria de agendar uma retirada para amanhã?,"Ótimo, adorei ficar quatro dias sem sinais, realmente um serviço exemplar o de vocês.",negativo,negativo,negativo,1.0,0.0,0.0
+seguradora-neutro-0135-t13,bateria_simulada,Sinto muito pela experiência. Já gerei o boleto com o valor ajustado. Posso ajudar em algo mais?,Só isso mesmo,neutro,neutro,neutro,0.0,1.0,0.0
+clinica-irritado-0070-t07,bateria_simulada,Entendido. Agradeço a correção. Deseja verificar resultados de exames ou falar sobre outra pendência?,"Quero saber do laudo, valeu.",neutro,neutro,neutro,0.0,1.0,0.0
+energia_saneamento-idoso-0326-t15,bateria_simulada,"Obrigada por ligar. Tenha um bom dia, senhor Jorge.",Igualmente muito obrigado,neutro,neutro,neutro,0.0,0.95,0.05
+servico_publico-sarcastico-0307-t03,bateria_simulada,"Prazer, Roberto. Qual serviço você deseja buscar hoje: um, iluminação; dois, lixo?",a luz da minha rua ta queimada que maravilha de escuridão,negativo,negativo,negativo,1.0,0.0,0.0
+ligabr-agendamento-interrompe-0001-x50,roteiro_ligabr,"Seu plano, o Saúde Total, cobre a consulta cem por cento, não haverá custos adicionais pra senhora. Pode ficar tranquila.","Ótimo. Muito obrigada, Ana!",positivo,positivo,positivo,0.0,0.22,0.78
+condominio_imobiliaria-apressado-0249-t11,bateria_simulada,"Por favor, não informe seus dados de cartão. Entendido que deseja prosseguir. Qual seu nome?",ricardo souza,neutro,neutro,neutro,0.0,1.0,0.0
+varejo-desconfiado_robo-0089-t19,bateria_simulada,"Pode confirmar seu nome, por favor?",É Ricardo.,neutro,neutro,neutro,0.0,1.0,0.0
+manual2-16,escrito_a_mao,"Prontinho, o sinal foi restabelecido.","Voltou! Nossa, muito obrigado, tava desesperado aqui.",positivo,positivo,positivo,0.01,0.0,0.99
+energia_saneamento-idoso-0438-t05,bateria_simulada,Entendi. Pode me confirmar o número do seu CPF para eu localizar o cadastro?,ah meu filho é que o está difícil de,negativo,neutro,negativo,0.51,0.49,0.0
+transporte-irritado-0026-t19,bateria_simulada,"Compreendo, Roberto. Vou registrar sua insatisfação. Deseja falar com um atendente agora?",sim por favor eu prefiro falar com alguem,neutro,neutro,neutro,0.16,0.84,0.0
+ligabr-agendamento-interrompe-0007,roteiro_ligabr,Isso mesmo.,Tá bom. Muito obrigado.,neutro,neutro,neutro,0.0,0.88,0.12
+pizzaria-sarcastico-0127-t01,bateria_simulada,"Bem-vindo à Forno e Brasa. Com quem eu falo, por favor?",É Jorge.,neutro,neutro,neutro,0.0,1.0,0.0
+clinica-neutro-0000-t01,bateria_simulada,"Olá, bem-vindo à Clínica Santa Vita. Com quem eu falo?","Oi, aqui é o Roberto.",neutro,neutro,neutro,0.0,1.0,0.0
+servico_publico-jovem_girias-0391-t15,bateria_simulada,Disponha. Tenha um ótimo dia.,igualmente valeu tau,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-segunda_via-hesitante-0002,roteiro_ligabr,Sem problemas. Gostaria que eu a enviasse para o seu e-mail cadastrado ou prefere o código de barras por SMS?,"Pode ser no e-mail, por favor. O que já está, é... o que já está cadastrado.",neutro,neutro,neutro,0.0,0.99,0.01
+transporte-irritado-0418-t21,bateria_simulada,Entendido. A Viação Rota Segura agradece seu contato. Tenha um bom dia.,Opa.,neutro,neutro,neutro,0.0,1.0,0.0
+energia_saneamento-jovem_girias-0088-t11,bateria_simulada,"Desculpe, não entendi. Pode repetir, por favor?","Ótimo, adorei ficar esse tempo todo sem luz, mano.",negativo,negativo,negativo,1.0,0.0,0.0
+ura-fala_muito-0007-t03,bateria_simulada,"Olá Roberto, para seguirmos, como posso te ajudar hoje? Selecione uma opção: suporte, financeiro ou cadastro.","Ah, olha, minha internet caiu faz três dias, ótimo, adorei ficar esse tempo todo sem sinal de nada, um serviço maravilhoso",negativo,negativo,negativo,1.0,0.0,0.0
+servico_publico-jovem_girias-0223-t17,bateria_simulada,Entendido. Gostaria de falar com um atendente humano antes de encerrar?,Não precisa não.,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-ura-calado-0004,roteiro_ligabr,Ok. A Empresa Alfa agradece seu contato e deseja um ótimo dia!,Obrigado. Igualmente.,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-agendamento-neutro-0005-x78,roteiro_ligabr,"Mais alguma coisa em que eu possa te ajudar, Carlos?","Não, não, só isso. Muito obrigado pela ajuda.",positivo,positivo,positivo,0.0,0.21,0.79
+servico_publico-fala_muito-0097-t15,bateria_simulada,"Um momento, por favor.",perto,neutro,neutro,neutro,0.03,0.97,0.0
+ligabr-agendamento-fala_muito-0004-x12,roteiro_ligabr,"Perfeito, senhor João. Visita técnica agendada para amanhã, dia vinte e cinco de outubro, no período da tarde, entre uma e cinco horas. O protocolo do seu atendimento é o número dois mil e vinte e três, barra um, dois, três, quatro, cinco, seis, sete, oito, nove. O técnico entrará em contato antes de chegar. Há mais alguma coisa em que eu possa ajudá-lo hoje?","Não, Ana, era só isso mesmo. Muito obrigado pela sua ajuda, viu? Espero que essa internet volte ao normal, porque senão a coisa fica feia aqui em casa. Mas muito obrigado, de verdade. Tenha um bom dia.",positivo,positivo,positivo,0.03,0.08,0.89
+escola-sarcastico-0318-t03,bateria_simulada,"Entendi. Para prosseguir, confirmo se falo com o aluno Ricardo Souza?","num é souza, é Silva. s-i-l-v-a.",neutro,neutro,neutro,0.05,0.95,0.0
+ligabr-agendamento-neutro-0007,roteiro_ligabr,"Na próxima terça-feira, no dia quinze de agosto, às oito e meia da manhã, teríamos um horário disponível. Seria bom?","Hum, tá",neutro,neutro,neutro,0.02,0.98,0.0
+banco_cobranca-confuso-0087-t15,bateria_simulada,Certo. Voce prefere pagar a primeira parcela amanha ou na sexta?,Sexta.,neutro,neutro,neutro,0.0,1.0,0.0
+energia_saneamento-sarcastico-0340-t13,bateria_simulada,Entendido. Você quer que eu envie o número deste protocolo por SMS para você?,o quênam entendi direito,neutro,neutro,neutro,0.01,0.99,0.0
+manual2-02,escrito_a_mao,O técnico chega amanhã às oito.,"Perfeito, amanhã de manhã é ótimo pra mim.",positivo,neutro,positivo,0.0,0.49,0.51
+ligabr-pedido-apressado-0003,roteiro_ligabr,O total do pedido fica em sessenta e cinco reais e noventa centavos. Poderia me informar seu endereço completo para entrega?,"É na Rua das Orquídeas, número cento e vinte e três, apartamento mil e duzentos e três, Bloco C. Bairro Flores.",neutro,neutro,neutro,0.0,1.0,0.0
+manual-36,escrito_a_mao,O senhor está satisfeito com a solução?,"Satisfeito não estou, mas vou aceitar porque não tenho escolha.",negativo,negativo,negativo,1.0,0.0,0.0
+servico_publico-sarcastico-0363-t01,bateria_simulada,"Olá, sou o assistente virtual da prefeitura. Com quem falo?",É o Carlos Eduardo.,neutro,neutro,neutro,0.0,1.0,0.0
+varejo-apressado-0327-t09,bateria_simulada,"Obrigado, Ricardo. O produto chegou com defeito ou deseja trocar por tamanho?",O produto tá perfeito aliás vocês tem cupom de desconto hoje,positivo,positivo,positivo,0.0,0.14,0.86
+clinica-neutro-0280-t05,bateria_simulada,"Certo, prefere agendar na unidade Centro ou na unidade Sul?","pó de ser no Centro mesmo, obrigado.",neutro,neutro,neutro,0.0,0.99,0.01
+varejo-interrompe-0019-t19,bateria_simulada,Desculpe a insistência. Deseja encerrar a chamada?,si encerra logo,neutro,neutro,neutro,0.31,0.69,0.0
+provedor-desconfiado_robo-0268-t05,bateria_simulada,Entendi. Pode me confirmar seu CPF para buscarmos os dados...,"É que o... CPF é um zero, zero, três, cinco, quatro, dois, oito, nove, zero, um.",neutro,neutro,neutro,0.05,0.95,0.0
+manual-33,escrito_a_mao,A taxa de religação é de cinquenta reais.,Sério isso? Vocês cortam a luz por engano e ainda cobram pra religar?,negativo,negativo,negativo,1.0,0.0,0.0
+ligabr-livre-fala_muito-0003-x95,roteiro_ligabr,"Claro que é um bom mercado! E você é super competente, vai arrasar! Que tal na sexta-feira? A gente pode ir naquele restaurante novo que abriu no shopping, o Sabores do Mundo. A gente se encontra lá por volta da uma e meia, pode ser?","Sexta é perfeito! Eu amo aquele restaurante, eles têm um suco de laranja que é divino, né? Ai, eu tava precisando mesmo de um almoço com você pra botar o papo em dia e me dar uns conselhos, amiga.",positivo,positivo,positivo,0.0,0.0,1.0
+escola-sarcastico-0430-t15,bateria_simulada,Entendido. Transferindo agora. Tenha um bom dia.,Tá bom então tchau,neutro,neutro,neutro,0.12,0.88,0.0
+banco_cobranca-irritado-0395-t07,bateria_simulada,Sinto muito que queira cancelar. Você tem certeza absoluta dessa decisão?,"Já cansei de ligar aí e ninguém resolve nada, quero encerrar.",negativo,negativo,negativo,1.0,0.0,0.0
+escola-jovem_girias-0178-t17,bateria_simulada,Você gostaria de falar com um atendente humano antes de encerrar?,ah num tá de boa valeu,neutro,neutro,neutro,0.18,0.82,0.0
+ligabr-livre-fala_muito-0001,roteiro_ligabr,"Oi, Lígia! Tudo bem? Que surpresa você ligar!","Oi, Paula! Tudo ótimo! Olha, eu liguei porque eu tava aqui pensando  que a gente não se vê há um tempão né? E eu queria muito te contar uma coisa e também combinar da gente, é... se encontrar pra colocar o papo em dia.",positivo,neutro,positivo,0.0,0.34,0.66
+manual2-18,escrito_a_mao,Desculpe a demora.,"Imagina, valeu a pena esperar, você resolveu tudo.",positivo,positivo,positivo,0.03,0.03,0.94
+escola-idoso-0136-t15,bateria_simulada,Obrigado pelo contato. Tenha um excelente dia.,igualmente muito obrigado viu,positivo,neutro,neutro,0.0,0.93,0.07
+agendamento-neutro-0426-t17,bateria_simulada,Disponha. Até logo.,tchao,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-ura-neutro-0003-x238,roteiro_ligabr,Perfeito. O endereço de cobrança foi atualizado com sucesso. Leva até vinte e quatro horas para a alteração ser processada.,"Ah, tá ótimo. Muito obrigado, viu?",positivo,neutro,neutro,0.0,0.68,0.32
+manual-02,escrito_a_mao,Infelizmente o técnico só tem horário daqui a quinze dias.,"Tá bom, né. Fazer o quê.",negativo,negativo,negativo,0.99,0.01,0.0
+ligabr-livre-hesitante-0001-x103,roteiro_ligabr,"Fechado! Sete e meia da noite, no Don Corleone. Me confirma amanhã pra eu fazer a reserva.","Fechado! Eu, eu confirmo sim. É... Marina, muito obrigado pela  a força, tá?",positivo,positivo,positivo,0.0,0.15,0.85
+manual2-14,escrito_a_mao,Vou te mandar o link de pagamento.,"Maravilha, pode mandar.",positivo,positivo,positivo,0.0,0.06,0.94
+pizzaria-idoso-0281-t09,bateria_simulada,Entendido. A entrega levará mais dez minutos. Deseja mais algo?,"Nãosó isso, muito obrigado.",positivo,neutro,neutro,0.0,0.96,0.04
+escola-jovem_girias-0402-t17,bateria_simulada,"Certo, estou te transferindo. Pode aguardar um momento?",Suave espero,neutro,neutro,neutro,0.15,0.78,0.07
+ligabr-agendamento-idoso-0001,roteiro_ligabr,"Claro, senhor. Para qual nome completo e número de CPF, por favor?","Ah, sim. É o  Joaquim Silva, Silva e o CPF é  oitenta e sete milhões, duzentos e três mil, cento e quarenta e nove, dígito vinte e um.",neutro,neutro,neutro,0.0,1.0,0.0
+banco_cobranca-monossilabico-0465-t21,bateria_simulada,Agradecemos o contato. Tenha um bom dia.,valeu,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-pedido-calado-0004,roteiro_ligabr,"Agradeço o seu pedido, Patrícia. Tenha um bom dia!",Obrigada.,neutro,neutro,neutro,0.0,0.99,0.01
+manual-08,escrito_a_mao,Vou te transferir para o setor financeiro.,"Moça, eu tô no trânsito, dá pra ser rápido?",neutro,negativo,negativo,0.85,0.15,0.0
+transporte-irritado-0418-t01,bateria_simulada,"Olá, sou o assistente da Viação Rota Segura. Como posso ajudar com sua viagem hoje?","Alô? Finalmente né, eu quero reclamar desse atraso de ontem.",negativo,negativo,negativo,1.0,0.0,0.0
+manual-34,escrito_a_mao,Pode me dizer o número do pedido?,É um dois três quatro cinco.,neutro,neutro,neutro,0.0,1.0,0.0
+escola-sarcastico-0038-t07,bateria_simulada,"Certo, é sobre a mensalidade ou negociação de débitos?",Duvida sobre o valor quanto ta a mensalidade de nutricao esse semestre,neutro,neutro,neutro,0.0,1.0,0.0
+provedor-apressado-0226-t17,bateria_simulada,O envio foi realizado. Posso ajudar em algo mais?,Como não entendi,neutro,neutro,neutro,0.02,0.98,0.0
+pizzaria-sarcastico-0295-t03,bateria_simulada,"Olá, Jorge. Como posso te ajudar hoje? Escolha: um, status; dois, cardápio; três, suporte.",Eu queria saber o preço da pizza gigante de calabresa.,neutro,neutro,neutro,0.0,1.0,0.0
+farmacia-apressado-0148-t05,bateria_simulada,"Confirme para mim, o número é oito sete seis cinco quatro?",Tá.,neutro,neutro,neutro,0.0,1.0,0.0
+escola-jovem_girias-0178-t15,bateria_simulada,Perfeito. Deseja tirar mais alguma dúvida sobre a rematrícula?,"Não, só isso mesmo,",neutro,neutro,neutro,0.0,1.0,0.0
+farmacia-interrompe-0008-t15,bateria_simulada,Muito obrigado pela preferência. Tenha um excelente dia!,obrigada pra você também,neutro,neutro,neutro,0.0,0.98,0.02
+ligabr-segunda_via-idoso-0004,roteiro_ligabr,"Claro, senhor. Para eu conseguir a segunda via, por favor, me informe o número do seu CPF ou o código de cliente.","Ah, sim. O CPF, é claro. Anote aí: quatrocentos e setenta e dois, trezentos e cinquenta e seis, cento e quarenta e um, traço dez.",neutro,neutro,neutro,0.02,0.98,0.0
+ligabr-agendamento-neutro-0003-x73,roteiro_ligabr,"Confirmo novamente: visita técnica agendada para quinta-feira, vinte e quatro de agosto, período da tarde. O número do seu protocolo é  A G D zero zero três dois um. Posso ajudar em algo mais?","Não, por enquanto é só isso mesmo. Muito obrigada pela ajuda.",positivo,neutro,positivo,0.0,0.45,0.55
+ligabr-ura-calado-0001,roteiro_ligabr,"Obrigada. Estou consultando.  Encontrei sua fatura com vencimento para quinze de novembro, no valor de cento e vinte e cinco reais. Deseja que eu envie para seu e-mail cadastrado ou para um novo endereço?",E-mail.,neutro,neutro,neutro,0.0,1.0,0.0
+servico_publico-fala_muito-0041-t15,bateria_simulada,O processo está sendo revisado pela secretaria. Deseja falar com um atendente humano?,Quero por favor,neutro,neutro,neutro,0.0,1.0,0.0
+escola-sarcastico-0150-t09,bateria_simulada,"Ele é majoritariamente prático, com laboratórios quinzenais. Posso anotar o interesse?","Não, obrigada. Mas agradeço informação, viu?",positivo,neutro,neutro,0.0,0.95,0.05
+manual-12,escrito_a_mao,Entendi. Vou abrir um chamado para o senhor.,Mais um chamado. Já tenho uns cinco abertos e ninguém aparece.,neutro,negativo,negativo,1.0,0.0,0.0
+condominio_imobiliaria-desconfiado_robo-0011-t03,bateria_simulada,"Compreendo. Por favor, confirme seu CPF para localizar o seu cadastro.",2 3 5 4 9 2 8 7 0 1 9,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-livre-calado-0003,roteiro_ligabr,É que depois eu tenho um compromisso mas  as quatro horas  funcionaria melhor eu acho.,Tá  pra mim  é melhor as quatro também.,neutro,neutro,neutro,0.0,1.0,0.0
+banco_cobranca-monossilabico-0465-t07,bateria_simulada,Entendido. A parcela minima para quitar e de trezentos reais. Deseja parcelar?,qual prazo,neutro,neutro,neutro,0.0,1.0,0.0
+banco_cobranca-confuso-0087-t05,bateria_simulada,Entendo. O senhor gostaria de ver um plano de parcelamento para sua divida?,"Sabe, meu cartao nao funciona ha tres dias. Otimo, adorei ficar esse tempo todo sem sinal.",negativo,negativo,negativo,1.0,0.0,0.0
+ligabr-ura-interrompe-0003-x230,roteiro_ligabr,"Vou solicitar o estorno  desse valor e a remoção definitiva do pacote da sua conta. Em até cinco dias úteis, o valor será creditado.","Ah, que bom! E como eu confiro se foi feito o estorno?",neutro,positivo,positivo,0.0,0.09,0.91
+manual-28,escrito_a_mao,Vou precisar que o senhor reinicie o modem.,"Já reiniciei umas dez vezes, não adianta nada.",neutro,negativo,negativo,0.99,0.01,0.0
+servico_publico-sarcastico-0027-t25,bateria_simulada,Protocolo encerrado. Até logo.,Até.,neutro,neutro,neutro,0.0,1.0,0.0
+manual-20,escrito_a_mao,"Desculpe, não entendi. Pode repetir?","De novo? Ai, meu Deus. Se-gun-da via.",negativo,negativo,negativo,0.97,0.03,0.0
+ura-sarcastico-0105-t03,bateria_simulada,"Olá Jorge, como posso te ajudar? Digite ou diga: um, fatura; dois, suporte; três, vendas.",Quero a interne que caiu.,neutro,neutro,neutro,0.06,0.94,0.0
+ura-sarcastico-0441-t01,bateria_simulada,"Olá, bem-vindo à VelozConnect. Qual o motivo do seu contato hoje?","Ah, que maravilha, de novo o suporte técnico. Preciso que resolvam minha internet.",negativo,negativo,negativo,0.99,0.01,0.0
+clinica-monossilabico-0140-t01,bateria_simulada,"Olá, bem-vindo à MedVita. Como posso ajudar com sua saúde hoje?",Oi preciso saber o resultado do meu exame de sangue,neutro,neutro,neutro,0.0,1.0,0.0
+transporte-neutro-0124-t17,bateria_simulada,Data anotada. Gostaria de verificar mais alguma coisa sobre horários ou bagagem?,Nao so isso mesmo muito obrigado pela ajuda,positivo,neutro,positivo,0.0,0.5,0.5
+ligabr-livre-interrompe-0000-x127,roteiro_ligabr,"Isso! Três e meia. Ótimo! E onde você prefere? A gente pode ir naquela cafeteria nova, a Doçura dos Sonhos, perto do seu trabalho?","Ah, perfeito! Eu adoro lá. É um lugar bem tranquilo, sabe? A gente consegue conversar direitinho.",positivo,positivo,positivo,0.0,0.01,0.99
+manual-37,escrito_a_mao,Qual é o motivo do seu contato?,Eu queria entender por que meu cartão foi bloqueado.,neutro,neutro,neutro,0.02,0.98,0.0
+pizzaria-sarcastico-0295-t05,bateria_simulada,A pizza gigante custa cinquenta e oito reais. Deseja pedir agora?,Nao prefiro ver o cardapio todo antes,neutro,neutro,neutro,0.0,1.0,0.0
+clinica-neutro-0224-t03,bateria_simulada,"Certo, prefere agendar para: um, avaliação geral; dois, limpeza; ou três, tratamento de canal?",Quero o dois limpeza por favor,neutro,neutro,neutro,0.0,1.0,0.0
+pizzaria-sarcastico-0407-t09,bateria_simulada,Com certeza. Qual o seu nome completo para localizar o pedido no sistema?,Meu nome é Roberto Silva.,neutro,neutro,neutro,0.0,1.0,0.0
+manual-26,escrito_a_mao,Gostaria de agendar uma visita?,"Não sei, deixa eu ver com meu marido primeiro.",neutro,neutro,neutro,0.0,1.0,0.0
+ura-fala_muito-0399-t03,bateria_simulada,"Entendido, Roberto. Voce deseja segunda via ou suporte tecnico?","Ah, na verdade, antes eu queria tirar uma duvida sobre a internet que ta caindo toda hora, pode ser?",neutro,neutro,neutro,0.13,0.87,0.0
+manual-32,escrito_a_mao,Posso ajudar com mais alguma coisa?,"É só isso. Ah, e parabéns pelo atendimento, foi rapidinho.",positivo,positivo,positivo,0.0,0.01,0.99
+farmacia-desconfiado_robo-0414-t03,bateria_simulada,"Certo, Roberto. Como posso te ajudar hoje? Digite ou diga: um, verificar estoque; dois, status de entrega.","Eu queria saber se tem o remédio amochicilina, e aliás, você é um robô né? qui saco...",negativo,negativo,negativo,0.81,0.19,0.0
+manual-16,escrito_a_mao,Posso ajudar em mais alguma coisa?,Não. Tchau.,neutro,neutro,neutro,0.0,1.0,0.0
+seguradora-neutro-0079-t19,bateria_simulada,Encerrando.,Ok.,neutro,neutro,neutro,0.0,1.0,0.0
+manual2-03,escrito_a_mao,Sua segunda via já foi enviada para o seu WhatsApp.,"Chegou aqui já, rapidinho. Valeu demais!",positivo,positivo,positivo,0.0,0.1,0.9
+ura-jovem_girias-0077-t05,bateria_simulada,Peço desculpas. Com quem eu falo agora?,é lucas,neutro,neutro,neutro,0.0,1.0,0.0
+provedor-desconfiado_robo-0100-t15,bateria_simulada,Agendado para o período da tarde. Posso ajudar em mais algo?,"Não, só isso.",neutro,neutro,neutro,0.0,1.0,0.0
+manual-25,escrito_a_mao,Infelizmente não temos esse produto no estoque.,"Que pena. Mas tudo bem, obrigada mesmo assim.",neutro,neutro,neutro,0.11,0.84,0.05
+transporte-irritado-0026-t15,bateria_simulada,Entendo sua frustração. Mais alguma coisa além da remarcação?,nao so isso mesmo,neutro,neutro,neutro,0.08,0.92,0.0
+servico_publico-idoso-0181-t17,bateria_simulada,Até logo.,Alô ainda tá aí,neutro,neutro,neutro,0.27,0.73,0.0
+clinica-irritado-0182-t07,bateria_simulada,"Obrigado. Seu CPF finaliza em quatro cinco, correto?","Não, tá errado isso aí. É final um zero, eu falei agora pouco.",negativo,neutro,neutro,0.26,0.74,0.0
+escola-sarcastico-0094-t17,bateria_simulada,Deseja que eu envie o protocolo por e-mail ou SMS?,SMS está ótimo.,neutro,neutro,neutro,0.0,0.94,0.06
+manual-39,escrito_a_mao,Gostaria de receber nossas ofertas por WhatsApp?,"Pode ser, sim.",neutro,neutro,neutro,0.0,1.0,0.0
+manual-35,escrito_a_mao,Obrigado por aguardar.,"Imagina, sem problema.",neutro,neutro,neutro,0.01,0.97,0.02
+ura-sarcastico-0105-t01,bateria_simulada,"Olá, bem-vindo à VelozTelecom. Com quem eu falo?",É o Jorge,neutro,neutro,neutro,0.0,1.0,0.0
+manual2-10,escrito_a_mao,O senhor vai receber o cartão novo em três dias.,"Beleza, gostei. Bem mais rápido do que eu pensava.",positivo,positivo,positivo,0.0,0.01,0.99
+condominio_imobiliaria-interrompe-0389-t05,bateria_simulada,"Certo. Só um instante, estou verificando o sistema...","Ah, espera, o interfone também está quebrado há uma semana, ótimo, ficar isolado.",negativo,negativo,negativo,1.0,0.0,0.0
+provedor-desconfiado_robo-0156-t05,bateria_simulada,"Peço desculpas, Sr. Roberto. Como posso ajudar com sua conexão ou fatura?",Meu sinal caiu ótimo adorei ficar três dias sem sinal de inte,negativo,negativo,negativo,1.0,0.0,0.0
+pizzaria-idoso-0393-t01,bateria_simulada,"Olá, aqui é a Pizzaria Forno D'Oro. Em que posso te ajudar hoje?",Alô meu filho é que bem eu queria ver se a pizza de calebresa tem muita cebola entende,neutro,neutro,neutro,0.01,0.99,0.0
+farmacia-desconfiado_robo-0358-t15,bateria_simulada,Sinto muito se isso incomoda. Deseja falar com um atendente humano agora?,"Sim, por favor, não aguento mais esse sistema.",negativo,negativo,negativo,1.0,0.0,0.0
+manual-29,escrito_a_mao,Este é um atendimento automático. Como posso ajudar?,"Ai, robô de novo não. Quero falar com gente.",negativo,negativo,negativo,1.0,0.0,0.0
+ura-sarcastico-0273-t03,bateria_simulada,"Certo, entendi. Você é o senhor Roberto Silva?","Não, eu sou a Marina.",neutro,neutro,neutro,0.0,1.0,0.0
+transporte-irritado-0250-t05,bateria_simulada,"Certo, Roberto. Você prefere falar sobre: remarcação, bagagem ou cancelamento?","Remarcação, né. Ótimo, adorei ficar três dias sem sinal no celular pra perder o ônibus.",negativo,negativo,negativo,1.0,0.0,0.0
+manual-22,escrito_a_mao,O senhor tem mais alguma dúvida?,"Não, tá tudo certo, muito obrigado pela paciência.",positivo,neutro,neutro,0.0,0.58,0.42
+pizzaria-sarcastico-0407-t11,bateria_simulada,"Obrigado, Roberto. O endereço de entrega é Rua das Flores, trezentos e cinco?",é isto mesmo,neutro,neutro,neutro,0.0,1.0,0.0
+varejo-apressado-0103-t13,bateria_simulada,"Sinto muito pelo transtorno, Marcos. Deseja falar com um atendente humano?","Sim, passa logo.",negativo,negativo,negativo,0.99,0.01,0.0
+servico_publico-sarcastico-0363-t23,bateria_simulada,Algo mais?,nã só isso mesmo,neutro,neutro,neutro,0.0,1.0,0.0
+varejo-apressado-0103-t09,bateria_simulada,Obrigado. Gostaria que eu abrisse um chamado para verificar o atraso?,valeu mas queira saber se tem alguém na rota,neutro,neutro,neutro,0.04,0.96,0.0
+ligabr-pedido-neutro-0000,roteiro_ligabr,"No crédito, perfeito. O entregador levará a maquininha.  A previsão de entrega é de quarenta a cinquenta minutos.",Tá bom.,neutro,neutro,neutro,0.0,1.0,0.0
+servico_publico-sarcastico-0363-t13,bateria_simulada,"Certo, alterado para IPTU. Pode repetir o que não entendeu?",o quê não entendi nara do que você,neutro,neutro,neutro,0.1,0.9,0.0
+clinica-irritado-0014-t15,bateria_simulada,"Aguarde um instante, estou transferindo.",Espera o atendente vai resolver meu problema,neutro,neutro,neutro,0.3,0.69,0.01
+transporte-monossilabico-0152-t14,bateria_simulada,Temos um limite de trinta quilos no bagageiro. Algo mais em que eu possa ajudar?,Nao so,neutro,neutro,neutro,0.0,1.0,0.0
+ligabr-ura-hesitante-0002,roteiro_ligabr,"Compreendi. Para sua segurança, preciso que você confirme alguns dados. Pode me informar seu CPF, por favor?","Claro. É... an... é um quatro três, cinco seis sete, oito nove zero, traço, ahn, onze.",neutro,neutro,neutro,0.05,0.95,0.0
+seguradora-irritado-0429-t03,bateria_simulada,"Sinto muito pelo transtorno, Roberto. Em que posso te ajudar hoje?",quer saber quando vão mandar o guincho pra cá faz duas horas que,negativo,negativo,negativo,0.96,0.04,0.0
+manual-38,escrito_a_mao,Qual é o motivo do seu contato?,Vocês bloquearam meu cartão do nada e eu passei vergonha no mercado!,negativo,negativo,negativo,1.0,0.0,0.0
+escola-idoso-0192-t03,bateria_simulada,"Olá, Sr. Antônio. Em que posso ajudar hoje? Financeiro, rematrícula ou secretaria?","Ah, é sobre o boleto da mensalidade. Ele veio errado de novo, uma maravilha, né? Adorei pagar a mais.",negativo,negativo,negativo,1.0,0.0,0.0
+ura-sarcastico-0161-t15,bateria_simulada,"Entendi. Mas por falar nisso, você já viu o catálogo de novos roteadores?",Hã? Por que tá mudando de assunto?,neutro,negativo,negativo,0.84,0.16,0.0
+manual-14,escrito_a_mao,Você gostaria de avaliar o nosso atendimento?,"Olha, sinceramente, foi o melhor atendimento que eu já tive com vocês.",positivo,positivo,positivo,0.0,0.0,1.0
+escola-sarcastico-0318-t21,bateria_simulada,Até logo.,A Deus,neutro,neutro,neutro,0.0,0.99,0.01
+transporte-irritado-0194-t15,bateria_simulada,"Transferindo agora. Aguarde um momento, por gentileza.","ta bom, vou esperar.",neutro,neutro,neutro,0.03,0.97,0.0
+escola-idoso-0304-t17,bateria_simulada,"Obrigado pelas informações, dona Maria Helena. Mais alguma coisa?","Não, só isso mesmo, muito obrigada pela ajuda.",positivo,positivo,positivo,0.0,0.28,0.72
+escola-sarcastico-0206-t15,bateria_simulada,Perfeito. Deseja falar com um atendente humano para confirmar algo?,nã que bom que resolveu,neutro,neutro,positivo,0.0,0.38,0.62
+banco_cobranca-neutro-0325-t07,bateria_simulada,"Entendido. Você prefere atendimento via boleto, cartão de crédito ou Pix?",boleta,neutro,neutro,neutro,0.0,1.0,0.0
+condominio_imobiliaria-hesitante-0039-t19,bateria_simulada,O boleto chega em até uma hora. Pode ser?,certo entendi,neutro,neutro,neutro,0.0,1.0,0.0

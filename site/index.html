@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ermis Voice: CPU-Native Telephony Voice Agents</title>
+<meta name="description" content="Technical report and benchmark protocol for Ermis Voice, a telephony voice layer for real-time voice agents that runs on commodity server CPUs.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: project page. Hero with links, three headline numbers, how it works, listen, results, cost calculator, reproduce, limitations, cite. */
+:root {
+  --bg: #f3f5f6; --surface: #ffffff; --ink: #142028; --muted: #57656e; --line: #d5dde1; --soft: #e7ecee;
+  --accent: #0f6c8c; --accent-soft: #dcedf3; --caller: #c2410c; --agent: #0f6c8c; --ok: #1f7a4d; --ok-soft: #e1f2e8; --bad: #a8321f; --bad-soft: #f9e2dc;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0e151a; --surface: #152027; --ink: #e2e9ec; --muted: #93a4ad; --line: #25343b; --soft: #1d2a31;
+  --accent: #5fc0e0; --accent-soft: #14323d; --caller: #fb923c; --agent: #5fc0e0; --ok: #72d3a0; --ok-soft: #13301e; --bad: #ff9584; --bad-soft: #3a1b16;
+  color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font-body); }
+main { max-width: 1040px; margin: 0 auto; padding: 40px max(16px, env(safe-area-inset-left)) 80px; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; max-width: 70ch; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: 0.88em; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+.eyebrow { font: 600 0.75rem/1.2 var(--font-body); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+section { display: grid; gap: 18px; min-width: 0; }
+header.hero { display: grid; gap: 16px; }
+.lede { font-size: 1.12rem; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 600 0.92rem var(--font-body); text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; }
+.btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.btn[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.num { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 4px; }
+.num b { font: 700 1.9rem/1.1 var(--font-display); }
+.num span { color: var(--muted); font-size: 0.92rem; }
+.flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 6px; align-content: start; }
+.step .eyebrow { color: var(--accent); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { font: 500 0.9rem var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+.tab[aria-selected="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.clip { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.clip audio { width: 100%; }
+.badge { justify-self: start; font: 600 0.75rem/1 var(--font-body); padding: 5px 9px; border-radius: 999px; background: var(--soft); color: var(--muted); }
+.badge.ok { background: var(--ok-soft); color: var(--ok); } .badge.bad { background: var(--bad-soft); color: var(--bad); }
+details summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+.tr { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 0.88rem; }
+.tr li { display: grid; grid-template-columns: 4.2rem 1fr; gap: 8px; }
+.tr .t { font-family: var(--font-mono); color: var(--muted); font-size: 0.8rem; }
+.tr .who { font-weight: 600; }
+figure { margin: 0; background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; gap: 10px; }
+figure img { width: 100%; height: auto; display: block; }
+figcaption { color: #4a5860; font-size: 0.9rem; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+.table { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 0.74rem var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.us td { font-weight: 600; background: var(--accent-soft); }
+tr:last-child td { border-bottom: 0; }
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 16px; }
+.calc .in { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.calc label { display: grid; gap: 6px; font-size: 0.9rem; color: var(--muted); }
+.calc input { font: 500 1rem var(--font-mono); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); width: 100%; }
+.calc output { font: 700 1.8rem var(--font-display); }
+.note { color: var(--muted); font-size: 0.9rem; }
+pre { margin: 0; background: var(--soft); border-radius: 8px; padding: 14px; overflow-x: auto; font: 0.84rem/1.55 var(--font-mono); }
+ul.plain { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; max-width: 74ch; }
+
+.player { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.player .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--accent); color: var(--bg); cursor: pointer; display: grid; place-items: center; flex: none; }
+.play svg { width: 18px; height: 18px; fill: currentColor; }
+.player .ttl { font: 600 1rem var(--font-display); }
+.player .meta { color: var(--muted); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.lanes { position: relative; width: 100%; cursor: pointer; }
+.lanes canvas { width: 100%; height: 150px; display: block; }
+.legend { display: flex; gap: 16px; font-size: 0.85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.caption { min-height: 3.2em; display: grid; gap: 4px; font-size: 0.95rem; }
+.caption .who { font: 600 0.75rem var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; }
+.cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 14px; }
+.stat { font: 700 1.3rem var(--font-display); }
+@media (max-width: 520px) { .cmp { grid-template-columns: 1fr; } .lanes canvas { height: 130px; } }
+footer { border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 0.9rem; display: grid; gap: 6px; }
+@media (max-width: 520px) { .figs { grid-template-columns: 1fr; } .tr li { grid-template-columns: 3.4rem 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <span class="eyebrow">Technical Report · December 2026</span>
+    <h1>Ermis Voice: Listening and Turn-Boundary Control for CPU-Based Telephone Voice Agents</h1>
+    <p class="lede">Ermis Voice listens over 8 kHz telephone channels, detects speech, turns and interruptions, transcribes, classifies the caller's intent, extracts structured data, and speaks with low-latency voices, while the customer's application controls the dialogue. The whole voice layer runs on commodity server CPUs, without GPUs. The report argues that, on 8 kHz telephone lines, task success is bounded by listening and by turn-boundary control, and tests that claim as a black box through the public SDK. This page collects the report, the key results and the benchmark protocol.</p>
+    <div class="links">
+      <a class="btn primary" href="pdf/ermis-voice-technical-report.pdf">Report (PDF)</a>
+      <a class="btn" href="pdf/ermis-voice-relatorio-tecnico-pt.pdf">Relatório em português (PDF)</a>
+      <a class="btn" href="https://github.com/Ermisai/ermis-voice-bench">Benchmark code</a>
+      <a class="btn" href="https://huggingface.co/datasets/ermisai/ermis-voice-bench" aria-disabled="true">Dataset (soon)</a>
+      <a class="btn" href="#cite">Cite</a>
+    </div>
+  </header>
+
+  <section aria-labelledby="t-nums">
+    <h2 id="t-nums" class="eyebrow">In numbers</h2>
+    <div class="nums">
+      <div class="num"><b>24 calls</b><span>concurrent on one dedicated 16-vCPU AMD EPYC Turin VM with Flash voices (12 with Pro), no GPU</span></div>
+      <div class="num"><b>0.36 s</b><span>production API, end of caller speech to first audio, p50 (p95 0.43 s) under 16 sustained calls, no LLM</span></div>
+      <div class="num"><b>99.3%</b><span>of caller turns answered without the customer's LLM, with no significant loss in task success (92 paired calls)</span></div>
+      <div class="num"><b>2,039 + 1,492</b><span>simulated calls and human-recorded samples in Brazilian Portuguese and English</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-how">
+    <h2 id="t-how">How it works, as the public SDK exposes it</h2>
+    <p>The report evaluates the platform as a black box, only through its public SDK. The customer's application owns the conversation; the platform handles the telephone audio and the fast, structured decisions in between.</p>
+    <div class="flow">
+      <div class="step"><span class="eyebrow">1 · Session</span><strong>Create a voice session</strong><span>Choose transport (telephony or WebSocket), profile, voice, vocabulary and your business intents.</span></div>
+      <div class="step"><span class="eyebrow">2 · Listen</span><strong>Turns and interruptions</strong><span>Speech detection, end-of-turn detection and barge-in on 8 kHz µ-law audio.</span></div>
+      <div class="step"><span class="eyebrow">3 · Understand</span><strong>Transcript and decision</strong><span>Each turn arrives as events: the transcript, the intent, yes/no answers, choices and extracted data items.</span></div>
+      <div class="step"><span class="eyebrow">4 · Decide</span><strong>Your application answers</strong><span>Reply from a script by intent, or call your own LLM only when needed. Fillers cover slow answers.</span></div>
+      <div class="step"><span class="eyebrow">5 · Speak</span><strong>Low-latency voice</strong><span>The platform synthesises and plays the reply, and stops within one 20 ms frame if the caller interrupts.</span></div>
+    </div>
+  </section>
+
+  <!-- Call recordings are withheld until the voices used in them are documented (see README). Remove "hidden" and add site/demo/ to re-enable. -->
+  <section aria-labelledby="t-listen" hidden>
+    <h2 id="t-listen">Listen to a call</h2>
+    <p>Recorded against the production API on 27 November 2026: a scripted caller on an 8 kHz telephone line and the Ermis Voice agent, with the customer's script answering by intent (Ermis Decide, no LLM). Caller and agent are drawn on separate lanes; the tags between them show the time from the end of the caller's speech to the agent's first audio.</p>
+    <div class="tabs" role="tablist" id="tabs-call"></div>
+    <div id="player-main"></div>
+  </section>
+
+  <section aria-labelledby="t-cmp" hidden>
+    <h2 id="t-cmp">Same call, two profiles</h2>
+    <p>The same scripted caller against two session profiles. <strong>Flash</strong> (<code>latency</code>) closes the turn early and answers with the lightest voice. <strong>Pro</strong> (<code>accuracy</code>) waits patiently for the end of speech, double-checks doubtful transcriptions and uses the most natural voice: slower, built for data dictation, noisy lines and hesitant callers.</p>
+    <div class="cmp" id="player-cmp"></div>
+  </section>
+
+  <section aria-labelledby="t-results">
+    <h2 id="t-results">Results</h2>
+    <div class="figs">
+      <figure><img src="figures/fig_capacity_latency.svg" alt="Turn-closure-to-first-audio latency by concurrent calls on a 16-vCPU Turin VM, Flash and Pro voice tiers" loading="lazy"><figcaption>Left: latency (p50/p95, turn closure to first audio) by concurrent calls on a dedicated 16-vCPU Turin VM. Right: exploratory high-packing runs (see the report's appendix).</figcaption></figure>
+      <figure><img src="figures/fig_fdb_tor.svg" alt="Full-Duplex-Bench v1.0 takeover rates of Ermis Voice and published systems" loading="lazy"><figcaption>Full-Duplex-Bench v1.0 takeover rates: pause (lower is better), smooth turn and user interruption (higher is better).</figcaption></figure>
+      <figure><img src="figures/fig_eot_pareto.svg" alt="End-of-turn detection: false cut-offs against latency" loading="lazy"><figcaption>End-of-turn detection on human speech (eot-bench): false cut-offs against latency, with published detectors for reference.</figcaption></figure>
+      <figure><img src="figures/fig_latency_trap.svg" alt="Calibrated latency against raw cut rate on mid-turn pauses" loading="lazy"><figcaption>A single latency number can mislead: the fastest profile closes the turn on 45.0% of mid-turn pauses against 17.8% for balanced.</figcaption></figure>
+      <figure><img src="figures/fig_decide_vs_llm.svg" alt="Ermis Decide hierarchy against an LLM on every turn" loading="lazy"><figcaption>Three-layer hierarchy (Ermis Decide) against an LLM on every turn: 0.59 s faster at the median, about 80× lower LLM cost.</figcaption></figure>
+      <figure><img src="figures/fig_list_price.svg" alt="List prices per call minute of commercial voice-agent platforms and Ermis Voice" loading="lazy"><figcaption>List prices per call minute; scopes differ (competitor all-in prices include an LLM).</figcaption></figure>
+    </div>
+
+    <h3>Full-Duplex-Bench v1.0, turn-taking only (592 samples)</h3>
+    <div class="table"><table>
+      <thead><tr><th>System</th><th>Hardware / audio</th><th class="n">Pause TOR ↓</th><th class="n">Backchannel TOR ↓</th><th class="n">Smooth turn TOR ↑</th><th class="n">Interruption TOR ↑</th></tr></thead>
+      <tbody>
+        <tr><td>dGSLM</td><td>GPU / 16 kHz</td><td class="n">.934</td><td class="n">.691</td><td class="n">.975</td><td class="n">.917</td></tr>
+        <tr><td>Moshi</td><td>GPU / 24 kHz</td><td class="n">.985</td><td class="n">1.000</td><td class="n">.941</td><td class="n">1.000</td></tr>
+        <tr><td>Freeze-Omni</td><td>GPU / 16 kHz</td><td class="n">.642</td><td class="n">.636</td><td class="n">.336</td><td class="n">.867</td></tr>
+        <tr><td>PersonaPlex</td><td>GPU / 24 kHz</td><td class="n">.584</td><td class="n">.327</td><td class="n">.992</td><td class="n">1.000</td></tr>
+        <tr><td>Gemini Live (2.0 flash)</td><td>Cloud TPU / 16 kHz</td><td class="n">.255</td><td class="n">.091</td><td class="n">.655</td><td class="n">.891</td></tr>
+        <tr><td>GPT-Realtime</td><td>Cloud GPU / 24 kHz</td><td class="n">.01</td><td class="n">.00</td><td class="n">1.00</td><td class="n">.97</td></tr>
+        <tr class="us"><td>Ermis Voice, waiting phrases on</td><td>CPU / 8 kHz µ-law</td><td class="n">.234</td><td class="n">.018</td><td class="n">.955</td><td class="n">1.000</td></tr>
+        <tr><td>Ermis Voice, waiting phrases off</td><td>CPU / 8 kHz µ-law</td><td class="n">.234<sup>a</sup></td><td class="n">.018<sup>a</sup></td><td class="n">.930</td><td class="n">.990</td></tr>
+        <tr><td>Open-source CPU cascade<sup>b</sup></td><td>CPU / 8 kHz µ-law</td><td class="n">.036</td><td class="n">.000</td><td class="n">.995</td><td class="n">.915</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">TOR: takeover rate. Third-party numbers are published results on wideband (16–24 kHz) audio; Ermis Voice and the cascade are measured over an 8 kHz µ-law telephone channel on CPU, with Gemini 2.5 Flash as the customer's LLM. One run per row. <sup>a</sup>Pause and backchannel do not involve the waiting phrase or the LLM; values from the run with waiting phrases on. <sup>b</sup>Same recogniser, LLM and synthesiser with a 550 ms silence VAD, simulated on an offline timeline, so its pause and backchannel rates are not measured like Ermis Voice's and are not compared. Task outcomes and the multi-step tool-calling results (Full-Duplex-Bench v3) are in the report.</p>
+
+    <h3>Capacity and production latency</h3>
+    <div class="table"><table>
+      <thead><tr><th>Setting</th><th class="n">Calls</th><th class="n">Latency p50 / p95</th><th class="n">Compute US$/min @100% / @30%</th></tr></thead>
+      <tbody>
+        <tr class="us"><td>Dedicated 16-vCPU AMD EPYC 9J45 (Turin), Flash voices</td><td class="n">24 (all ok)</td><td class="n">683 / 1179 ms</td><td class="n">0.00021 / 0.00070</td></tr>
+        <tr><td>Dedicated 16-vCPU AMD EPYC 9J45 (Turin), Pro voices</td><td class="n">12 (all ok)</td><td class="n">483 / 633 ms</td><td class="n">0.00042 / 0.0014</td></tr>
+        <tr><td>Production API, sustained, no LLM</td><td class="n">16 × 25 turns</td><td class="n">0.36 / 0.43 s</td><td class="n">—</td></tr>
+        <tr><td>Production API, Gemini 2.5 Flash on every turn</td><td class="n">up to 48 (48/48)</td><td class="n">1.07–1.13 / 1.19–1.93 s</td><td class="n">—</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Turin rows: standardized full-stack sweep with co-located simulated callers (release 0.5.3), latency from turn closure to first audio at the highest load with all calls complete (not caller-perceived). Production rows: end of caller speech to first agent audio, measured by a client in the same cloud (no public-internet or PSTN transit); with the LLM, about 0.45 s is Ermis Voice and 0.65 s the LLM. Compute cost covers the voice layer on one VM (US$ 0.304/h); it excludes the Ermis Decide service, the customer's LLM, telephony and redundancy.</p>
+  </section>
+
+  <section aria-labelledby="t-cost">
+    <h2 id="t-cost">Voice-layer compute cost per call minute</h2>
+    <p>Compute cost of the voice layer per minute of call on a CPU server, from the measured capacity. This is a cost, not a price: the Ermis Voice list price is R$ 0.15/min on the Production plan (≈ US$ 0.027, recognition, Ermis Decide and synthesis; LLM and telephony not included). Published all-in prices of commercial platforms, which include an LLM, range from about US$ 0.06 to 0.31 per minute.</p>
+    <form class="calc" id="calc" onsubmit="return false">
+      <div class="in">
+        <label for="c-price">Server price (US$/hour)<input id="c-price" type="number" min="0.01" step="0.001" value="0.304"></label>
+        <label for="c-calls">Concurrent calls per server<input id="c-calls" type="number" min="1" step="1" value="24"></label>
+        <label for="c-util">Average utilisation (%)<input id="c-util" type="number" min="1" max="100" step="1" value="30"></label>
+      </div>
+      <div><span class="eyebrow">Compute cost per call minute</span><br><output id="c-out" for="c-price c-calls c-util">—</output></div>
+      <p class="note" id="c-cmp"></p>
+    </form>
+  </section>
+
+  <section aria-labelledby="t-repro">
+    <h2 id="t-repro">Reproduce</h2>
+    <p>The benchmark protocol (simulated callers, personas, the telephone channel simulator, the end-of-turn runner and the statistics) is open source under Apache-2.0, and the customer-sentiment set (415 synthetic utterances) is released under CC BY 4.0. The evaluation audio is not released yet. The protocol files document the method; running a full battery also needs a caller-side dialogue and speech-synthesis harness that is not part of this release.</p>
+    <pre>git clone https://github.com/Ermisai/ermis-voice-bench
+cd ermis-voice-bench/protocol
+# personas.py / personas_en.py  simulated callers (pt-BR and en-US)
+# canal.py                      8 kHz µ-law telephone channel with noise and loss
+# cenarios.py                   call scenarios and success criteria
+# eot_ulaw_runner.py            end-of-turn evaluation over µ-law audio
+# analise_rigor.py              paired statistics and confidence intervals
+cd ../datasets/sentimento-ptbr && python3 metricas.py   # sentiment metrics</pre>
+  </section>
+
+  <section aria-labelledby="t-lim">
+    <h2 id="t-lim">Limitations</h2>
+    <ul class="plain">
+      <li>The multi-turn batteries use simulated callers over a synthetic telephone channel; no live PSTN measurements were run, and the production latencies exclude public-internet and PSTN transit.</li>
+      <li>Capacity runs measure session errors, not task completion; the capacity latency starts at turn closure and is lower than caller-perceived latency.</li>
+      <li>End-of-turn operating points are tuned on the reported set; held-out splits exceed the false-cut budget in 40–50% of cases.</li>
+      <li>Third-party results on Full-Duplex-Bench are published numbers on wideband audio, not re-run by us on telephone audio. Latency and synthesis were not varied in the same experiments.</li>
+      <li>See the report's threats-to-validity section for the full list.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="cite">
+    <h2 id="cite">Cite</h2>
+    <pre id="bib">@techreport{ermisvoice2026,
+  title       = {Ermis Voice: Listening and Turn-Boundary Control for CPU-Based Telephone Voice Agents},
+  author      = {{Ermis Research}},
+  institution = {Ermis},
+  year        = {2026},
+  month       = {dec},
+  url         = {https://ermisai.github.io/ermis-voice-bench/}
+}</pre>
+    <div><button class="btn" type="button" id="copy">Copy BibTeX</button></div>
+  </section>
+
+  <footer>
+    <p>Ermis Voice technical report · black-box evaluation through the public SDK.</p>
+    <p>Benchmark code: Apache-2.0 · Released data: CC BY 4.0.</p>
+  </footer>
+</main>
+
+<script>
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const PLAY = '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>', PAUSE = '<svg viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>';
+const NAMES = {pizzaria: "Pizza order", segunda_via: "Billing copy"};
+const PROF = {latency: "Flash · latency profile", accuracy: "Pro · accuracy profile"};
+const players = [];
+function makePlayer(host, key, d, title) {
+  const lat = d.segments.filter(s => s.channel === "agent" && s.latency_s != null).map(s => s.latency_s);
+  const mean = lat.reduce((a, b) => a + b, 0) / lat.length;
+  host.insertAdjacentHTML("beforeend", `<div class="player"><div class="top"><button class="play" type="button" aria-label="Play ${esc(title)}">${PLAY}</button>
+    <div><div class="ttl">${esc(title)}</div><div class="meta"><span class="tm">0:00</span> / ${fmt(d.duration_s)} · agent voice ${esc(d.agent_voice)}</div></div>
+    <div style="margin-left:auto;text-align:right"><div class="stat">${mean.toFixed(2)} s</div><div class="meta">mean response time</div></div></div>
+    <div class="lanes"><canvas></canvas></div>
+    <div class="legend"><span><i style="background:var(--caller)"></i>Caller</span><span><i style="background:var(--agent)"></i>Ermis agent</span></div>
+    <div class="caption" aria-live="polite"></div>
+    <audio preload="none" src="demo/${key}.mp3"></audio></div>`);
+  const el = host.lastElementChild, cv = el.querySelector("canvas"), au = el.querySelector("audio"), btn = el.querySelector(".play"), cap = el.querySelector(".caption"), tm = el.querySelector(".tm");
+  function draw() {
+    const W = cv.clientWidth, H = cv.clientHeight, r = devicePixelRatio || 1; cv.width = W * r; cv.height = H * r;
+    const g = cv.getContext("2d"); g.scale(r, r); g.clearRect(0, 0, W, H);
+    const lane = (H - 20) / 2, X = t => t / d.duration_s * W, cc = css("--caller"), ca = css("--agent"), muted = css("--muted"), line = css("--line"), surf = css("--surface");
+    const lanes = [["caller", 0, cc], ["agent", lane + 20, ca]];
+    for (const [ch, y0, col] of lanes) {
+      for (const s of d.segments.filter(s => s.channel === ch && s.start != null && s.end != null)) {
+        g.fillStyle = col + "1f"; g.fillRect(X(s.start), y0, Math.max(2, X(s.end) - X(s.start)), lane);
+      }
+      const pk = d.peaks[ch], bw = W / pk.length, mid = y0 + lane / 2;
+      g.fillStyle = col;
+      for (let i = 0; i < pk.length; i++) { const h = Math.max(1, pk[i] * lane * 0.9); g.fillRect(i * bw, mid - h / 2, Math.max(1, bw - 0.6), h); }
+      g.fillStyle = muted; g.font = "600 10px IBM Plex Sans, sans-serif"; g.fillText(ch === "caller" ? "CALLER" : "AGENT", 4, y0 + 11);
+    }
+    g.strokeStyle = line; g.beginPath(); g.moveTo(0, lane + 10); g.lineTo(W, lane + 10); g.stroke();
+    for (const s of d.segments.filter(s => s.channel === "agent" && s.latency_s != null && s.start != null)) {
+      const x = X(s.start), label = s.latency_s.toFixed(2) + " s";
+      g.font = "500 10px IBM Plex Mono, monospace"; const w = g.measureText(label).width + 8;
+      g.fillStyle = surf; g.fillRect(x - w, lane + 3, w, 14); g.strokeStyle = ca; g.strokeRect(x - w, lane + 3, w, 14);
+      g.fillStyle = css("--ink"); g.fillText(label, x - w + 4, lane + 13);
+    }
+    const p = X(au.currentTime || 0); g.fillStyle = css("--ink"); g.fillRect(p - 1, 0, 2, H);
+  }
+  function update() {
+    tm.textContent = fmt(au.currentTime);
+    const t = au.currentTime, s = d.segments.filter(s => s.start != null && t >= s.start - 0.05 && t <= (s.end ?? s.start) + 0.6).pop();
+    cap.innerHTML = s ? `<span class="who" style="color:var(${s.channel === "caller" ? "--caller" : "--agent"})">${s.channel === "caller" ? "Caller" : "Ermis agent"}${s.intent && s.channel === "agent" ? " · intent " + esc(s.intent) : ""}</span><span>${esc(s.text)}</span>` : "";
+    draw();
+  }
+  btn.addEventListener("click", () => { if (au.paused) { players.forEach(p => p !== au && p.pause()); au.play(); } else au.pause(); });
+  au.addEventListener("play", () => btn.innerHTML = PAUSE); au.addEventListener("pause", () => btn.innerHTML = PLAY);
+  au.addEventListener("timeupdate", update); au.addEventListener("ended", () => { btn.innerHTML = PLAY; });
+  cv.addEventListener("click", e => { const r = cv.getBoundingClientRect(); au.currentTime = (e.clientX - r.left) / r.width * d.duration_s; if (au.paused) { players.forEach(p => p !== au && p.pause()); au.play(); } update(); });
+  players.push(au); new ResizeObserver(draw).observe(cv); draw();
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw); } catch (e) {}
+}
+function fmt(t) { t = Math.max(0, t || 0); return Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0"); }
+if (!document.querySelector('[aria-labelledby="t-listen"]').hidden) fetch("demo/demos.json").then(r => r.json()).then(D => {
+  const scen = ["pizzaria", "segunda_via"]; let cur = "pizzaria";
+  function render() {
+    players.forEach(p => p.pause()); players.length = 0;
+    document.getElementById("tabs-call").innerHTML = scen.map(s => `<button class="tab" type="button" role="tab" aria-selected="${s === cur}" data-s="${s}">${NAMES[s]}</button>`).join("");
+    document.querySelectorAll("#tabs-call .tab").forEach(b => b.addEventListener("click", () => { cur = b.dataset.s; render(); }));
+    const m = document.getElementById("player-main"), c = document.getElementById("player-cmp"); m.innerHTML = ""; c.innerHTML = "";
+    makePlayer(m, `${cur}-latency`, D[`${cur}-latency`], `${NAMES[cur]} · ${PROF.latency}`);
+    for (const p of ["latency", "accuracy"]) makePlayer(c, `${cur}-${p}`, D[`${cur}-${p}`], PROF[p]);
+  }
+  render();
+});
+
+function calc() {
+  const p = +document.getElementById("c-price").value, n = +document.getElementById("c-calls").value, u = +document.getElementById("c-util").value / 100;
+  const out = document.getElementById("c-out"), cmp = document.getElementById("c-cmp");
+  if (!(p > 0 && n > 0 && u > 0)) { out.textContent = "—"; cmp.textContent = "Enter positive values."; return; }
+  const v = p / 60 / (n * u);
+  out.textContent = "US$ " + (v < 0.001 ? v.toFixed(5) : v.toFixed(4));
+  cmp.textContent = "Voice-layer compute only (listening, turn detection, recognition, synthesis); excludes the Ermis Decide service, the customer's LLM, telephony, redundancy and operations. Compare it with other compute costs, not with list prices.";
+}
+document.querySelectorAll("#calc input").forEach(i => i.addEventListener("input", calc));
+calc();
+document.getElementById("copy").addEventListener("click", async e => {
+  const t = document.getElementById("bib").textContent;
+  try { await navigator.clipboard.writeText(t); e.target.textContent = "Copied"; } catch { const r = document.createRange(); r.selectNodeContents(document.getElementById("bib")); getSelection().removeAllRanges(); getSelection().addRange(r); }
+});
+</script>
+</body>
+</html>
