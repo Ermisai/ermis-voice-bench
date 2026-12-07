@@ -17,7 +17,7 @@
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) { :root {
+@media not all { :root { /* tema escuro desligado: a página usa sempre o tema claro */
   --bg: #0e151a; --surface: #152027; --ink: #e2e9ec; --muted: #93a4ad; --line: #25343b; --soft: #1d2a31;
   --accent: #5fc0e0; --accent-soft: #14323d; --caller: #fb923c; --caller-soft: #361e12; --agent: #5fc0e0; --ok: #72d3a0; --ok-soft: #13301e; --bad: #ff9584; --bad-soft: #3a1b16;
   color-scheme: dark; } }
