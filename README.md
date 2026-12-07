@@ -4,7 +4,7 @@ Public evaluation protocol, 8 kHz telephony channel simulator, statistical scrip
 
 - **Code & Protocol License:** Apache-2.0 (`LICENSE`)
 - **Dataset License:** CC-BY-4.0 (`DATASET_LICENSE`)
-- **Evaluation audio (Hugging Face):** `https://huggingface.co/datasets/Ermisai/ermis-voice-bench` (not released yet)
+- **Evaluation audio (Hugging Face):** `https://huggingface.co/datasets/ermis-ai/ermis-voice-bench` (not released yet)
 - **GitHub Repository:** `https://github.com/Ermisai/ermis-voice-bench`
 
 ---
