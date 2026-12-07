@@ -136,15 +136,14 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; color: var(--mute
     </div>
   </section>
 
-  <!-- Call recordings are withheld until the voices used in them are documented (see README). Remove "hidden" and add site/demo/ to re-enable. -->
-  <section aria-labelledby="t-listen" hidden>
+  <section aria-labelledby="t-listen">
     <h2 id="t-listen">Listen to a call</h2>
     <p>Recorded against the production API on 27 November 2026: a scripted caller on an 8 kHz telephone line and the Ermis Voice agent, with the customer's script answering by intent (Ermis Decide, no LLM). Caller and agent are drawn on separate lanes; the tags between them show the time from the end of the caller's speech to the agent's first audio.</p>
     <div class="tabs" role="tablist" id="tabs-call"></div>
     <div id="player-main"></div>
   </section>
 
-  <section aria-labelledby="t-cmp" hidden>
+  <section aria-labelledby="t-cmp">
     <h2 id="t-cmp">Same call, two profiles</h2>
     <p>The same scripted caller against two session profiles. <strong>Flash</strong> (<code>latency</code>) closes the turn early and answers with the lightest voice. <strong>Pro</strong> (<code>accuracy</code>) waits patiently for the end of speech, double-checks doubtful transcriptions and uses the most natural voice: slower, built for data dictation, noisy lines and hesitant callers.</p>
     <div class="cmp" id="player-cmp"></div>

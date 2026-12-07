@@ -5,4 +5,3 @@ __pycache__/
 *.wav
 *.tar.gz
 # Call recordings withheld until the voices used are documented
-site/demo/
