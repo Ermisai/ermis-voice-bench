@@ -11,7 +11,7 @@
 /* Layout: project page. Hero with links, three headline numbers, how it works, listen, results, cost calculator, reproduce, limitations, cite. */
 :root {
   --bg: #f3f5f6; --surface: #ffffff; --ink: #142028; --muted: #57656e; --line: #d5dde1; --soft: #e7ecee;
-  --accent: #0f6c8c; --accent-soft: #dcedf3; --caller: #c2410c; --agent: #0f6c8c; --ok: #1f7a4d; --ok-soft: #e1f2e8; --bad: #a8321f; --bad-soft: #f9e2dc;
+  --accent: #0f6c8c; --accent-soft: #dcedf3; --caller: #c2410c; --caller-soft: #fdece2; --agent: #0f6c8c; --ok: #1f7a4d; --ok-soft: #e1f2e8; --bad: #a8321f; --bad-soft: #f9e2dc;
   --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
@@ -19,7 +19,7 @@
 }
 @media (prefers-color-scheme: dark) { :root {
   --bg: #0e151a; --surface: #152027; --ink: #e2e9ec; --muted: #93a4ad; --line: #25343b; --soft: #1d2a31;
-  --accent: #5fc0e0; --accent-soft: #14323d; --caller: #fb923c; --agent: #5fc0e0; --ok: #72d3a0; --ok-soft: #13301e; --bad: #ff9584; --bad-soft: #3a1b16;
+  --accent: #5fc0e0; --accent-soft: #14323d; --caller: #fb923c; --caller-soft: #361e12; --agent: #5fc0e0; --ok: #72d3a0; --ok-soft: #13301e; --bad: #ff9584; --bad-soft: #3a1b16;
   color-scheme: dark; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font-body); }
@@ -81,20 +81,58 @@ pre { margin: 0; background: var(--soft); border-radius: 8px; padding: 14px; ove
 ul.plain { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; max-width: 74ch; }
 
 .player { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
-.player .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.player .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.player .head-info { min-width: 0; flex: 1 1 160px; }
+.player .head-stat { margin-left: auto; text-align: right; flex: none; }
 .play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--accent); color: var(--bg); cursor: pointer; display: grid; place-items: center; flex: none; }
 .play svg { width: 18px; height: 18px; fill: currentColor; }
-.player .ttl { font: 600 1rem var(--font-display); }
-.player .meta { color: var(--muted); font-size: 0.86rem; font-variant-numeric: tabular-nums; }
-.lanes { position: relative; width: 100%; cursor: pointer; }
-.lanes canvas { width: 100%; height: 150px; display: block; }
-.legend { display: flex; gap: 16px; font-size: 0.85rem; color: var(--muted); }
-.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-.caption { min-height: 3.2em; display: grid; gap: 4px; font-size: 0.95rem; }
-.caption .who { font: 600 0.75rem var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; }
-.cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 14px; }
-.stat { font: 700 1.3rem var(--font-display); }
-@media (max-width: 520px) { .cmp { grid-template-columns: 1fr; } .lanes canvas { height: 130px; } }
+.player .ttl { font: 600 1rem/1.2 var(--font-display); }
+.player .meta { color: var(--muted); font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.player .call-note { margin: 0; max-width: none; font-size: 0.88rem; color: var(--caller); background: var(--caller-soft); border-left: 3px solid var(--caller); padding: 7px 10px; border-radius: 6px; }
+.lanes { position: relative; width: 100%; cursor: pointer; border-radius: 6px; }
+.lanes canvas { width: 100%; height: 150px; display: block; border-radius: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 0.82rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; flex: none; }
+.legend i.leg-cut { width: 0; height: 12px; border-radius: 0; border-left: 2px dashed var(--caller); }
+.turns { margin: 2px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.turn { border: 1px solid var(--line); border-left: 3px solid var(--line); border-radius: 8px; padding: 9px 11px; display: grid; gap: 6px; background: var(--bg); transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; cursor: pointer; min-width: 0; }
+.turn.caller { border-left-color: var(--caller); }
+.turn.agent { border-left-color: var(--agent); }
+.turn.is-barge-in { background: var(--caller-soft); border-color: var(--caller); }
+.turn.is-active { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.turn.caller.is-active { background: var(--caller-soft); border-color: var(--caller); box-shadow: 0 0 0 1px var(--caller); }
+.turn-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.turn-seek { font: 500 0.76rem/1 var(--font-mono); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.turn-seek:hover { color: var(--ink); border-color: var(--accent); }
+.turn-who { font: 600 0.72rem/1 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; }
+.turn.caller .turn-who { color: var(--caller); }
+.turn.agent .turn-who { color: var(--agent); }
+.barge-badge { font: 600 0.68rem/1 var(--font-body); letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 7px; border-radius: 999px; background: var(--caller); color: var(--surface); }
+.turn-text { font-size: 0.92rem; line-height: 1.45; overflow-wrap: anywhere; }
+.turn-text .cut-mark { display: inline-block; width: 2px; height: 1em; background: var(--caller); vertical-align: -0.15em; margin: 0 3px; border-radius: 1px; }
+.turn-text .cut { color: var(--muted); opacity: 0.5; }
+.interrupt-note { font: 500 0.8rem/1.35 var(--font-body); color: var(--caller); background: var(--caller-soft); border-radius: 6px; padding: 5px 8px; }
+.turn-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; margin-top: 2px; min-width: 0; }
+.chip { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px; max-width: 100%; font: 500 0.76rem/1.3 var(--font-body); padding: 2px 7px; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); overflow-wrap: anywhere; }
+.chip-intent code { background: transparent; padding: 0; font-size: 0.96em; color: var(--agent); font-weight: 500; }
+.chip-slot .k { font-family: var(--font-mono); font-size: 0.92em; color: var(--muted); }
+.chip-slot .arr { color: var(--muted); }
+.chip-slot .v { font-weight: 500; }
+.chip-slot.is-invalid { border-color: var(--bad); }
+.slot-status { font: 600 0.68rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.03em; padding: 2px 5px; border-radius: 4px; background: var(--bad-soft); color: var(--bad); }
+.chip-src.src-ok { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+.chip-src.src-llm { background: var(--soft); border-color: var(--line); color: var(--muted); }
+.chip-lat { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--muted); margin-left: auto; }
+.cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 14px; align-items: start; }
+.stat { font: 700 1.25rem/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) {
+  .player { padding: 12px; gap: 10px; }
+  .player .head-stat { margin-left: 0; text-align: left; }
+  .lanes canvas { height: 130px; }
+  .turn { padding: 8px 9px; }
+  .chip-lat { margin-left: 0; }
+}
 footer { border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 0.9rem; display: grid; gap: 6px; }
 @media (max-width: 520px) { .figs { grid-template-columns: 1fr; } .tr li { grid-template-columns: 3.4rem 1fr; } }
 </style>
@@ -138,15 +176,16 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; color: var(--mute
 
   <section aria-labelledby="t-listen">
     <h2 id="t-listen">Listen to a call</h2>
-    <p>Recorded against the production API on 27 November 2026: a scripted caller on an 8 kHz telephone line and the Ermis Voice agent, with the customer's script answering by intent (Ermis Decide, no LLM). Caller and agent are drawn on separate lanes; the tags between them show the time from the end of the caller's speech to the agent's first audio.</p>
-    <div class="tabs" role="tablist" id="tabs-call"></div>
-    <div id="player-main"></div>
+    <p>Recorded against the production API on 7 December 2026: a scripted caller on an 8 kHz telephone line and the Ermis Voice agent, with the customer's script answering by intent (Ermis Decide). Caller and agent are drawn on separate lanes; each agent turn shows the detected intent, extracted fields, decision source and response latency from the live trace.</p>
+    <div class="tabs" role="tablist" aria-label="Recorded calls" id="tabs-call"></div>
+    <div id="player-main" role="tabpanel"></div>
   </section>
 
   <section aria-labelledby="t-cmp">
     <h2 id="t-cmp">Same call, two profiles</h2>
-    <p>The same scripted caller against two session profiles. <strong>Flash</strong> (<code>latency</code>) closes the turn early and answers with the lightest voice. <strong>Pro</strong> (<code>accuracy</code>) waits patiently for the end of speech, double-checks doubtful transcriptions and uses the most natural voice: slower, built for data dictation, noisy lines and hesitant callers.</p>
-    <div class="cmp" id="player-cmp"></div>
+    <p>The same scripted caller against two session profiles. <strong>Pro voice</strong> (<code>balanced</code>) waits patiently for the end of speech, double-checks doubtful transcriptions and speaks with the most natural voice. <strong>Flash voice</strong> (<code>latency</code>) closes the turn earlier and answers with the fastest voice.</p>
+    <div class="tabs" role="tablist" aria-label="Comparison scenarios" id="tabs-cmp"></div>
+    <div class="cmp" id="player-cmp" role="tabpanel"></div>
   </section>
 
   <section aria-labelledby="t-results">
@@ -249,71 +288,433 @@ cd ../datasets/sentimento-ptbr && python3 metricas.py   # sentiment metrics</pre
 
 <script>
 
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-const PLAY = '<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>', PAUSE = '<svg viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>';
-const NAMES = {pizzaria: "Pizza order", segunda_via: "Billing copy"};
-const PROF = {latency: "Flash · latency profile", accuracy: "Pro · accuracy profile"};
-const players = [];
-function makePlayer(host, key, d, title) {
-  const lat = d.segments.filter(s => s.channel === "agent" && s.latency_s != null).map(s => s.latency_s);
-  const mean = lat.reduce((a, b) => a + b, 0) / lat.length;
-  host.insertAdjacentHTML("beforeend", `<div class="player"><div class="top"><button class="play" type="button" aria-label="Play ${esc(title)}">${PLAY}</button>
-    <div><div class="ttl">${esc(title)}</div><div class="meta"><span class="tm">0:00</span> / ${fmt(d.duration_s)} · agent voice ${esc(d.agent_voice)}</div></div>
-    <div style="margin-left:auto;text-align:right"><div class="stat">${mean.toFixed(2)} s</div><div class="meta">mean response time</div></div></div>
-    <div class="lanes"><canvas></canvas></div>
-    <div class="legend"><span><i style="background:var(--caller)"></i>Caller</span><span><i style="background:var(--agent)"></i>Ermis agent</span></div>
-    <div class="caption" aria-live="polite"></div>
-    <audio preload="none" src="demo/${key}.mp3"></audio></div>`);
-  const el = host.lastElementChild, cv = el.querySelector("canvas"), au = el.querySelector("audio"), btn = el.querySelector(".play"), cap = el.querySelector(".caption"), tm = el.querySelector(".tm");
-  function draw() {
-    const W = cv.clientWidth, H = cv.clientHeight, r = devicePixelRatio || 1; cv.width = W * r; cv.height = H * r;
-    const g = cv.getContext("2d"); g.scale(r, r); g.clearRect(0, 0, W, H);
-    const lane = (H - 20) / 2, X = t => t / d.duration_s * W, cc = css("--caller"), ca = css("--agent"), muted = css("--muted"), line = css("--line"), surf = css("--surface");
-    const lanes = [["caller", 0, cc], ["agent", lane + 20, ca]];
-    for (const [ch, y0, col] of lanes) {
-      for (const s of d.segments.filter(s => s.channel === ch && s.start != null && s.end != null)) {
-        g.fillStyle = col + "1f"; g.fillRect(X(s.start), y0, Math.max(2, X(s.end) - X(s.start)), lane);
-      }
-      const pk = d.peaks[ch], bw = W / pk.length, mid = y0 + lane / 2;
-      g.fillStyle = col;
-      for (let i = 0; i < pk.length; i++) { const h = Math.max(1, pk[i] * lane * 0.9); g.fillRect(i * bw, mid - h / 2, Math.max(1, bw - 0.6), h); }
-      g.fillStyle = muted; g.font = "600 10px IBM Plex Sans, sans-serif"; g.fillText(ch === "caller" ? "CALLER" : "AGENT", 4, y0 + 11);
-    }
-    g.strokeStyle = line; g.beginPath(); g.moveTo(0, lane + 10); g.lineTo(W, lane + 10); g.stroke();
-    for (const s of d.segments.filter(s => s.channel === "agent" && s.latency_s != null && s.start != null)) {
-      const x = X(s.start), label = s.latency_s.toFixed(2) + " s";
-      g.font = "500 10px IBM Plex Mono, monospace"; const w = g.measureText(label).width + 8;
-      g.fillStyle = surf; g.fillRect(x - w, lane + 3, w, 14); g.strokeStyle = ca; g.strokeRect(x - w, lane + 3, w, 14);
-      g.fillStyle = css("--ink"); g.fillText(label, x - w + 4, lane + 13);
-    }
-    const p = X(au.currentTime || 0); g.fillStyle = css("--ink"); g.fillRect(p - 1, 0, 2, H);
+const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+const PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>';
+const LISTEN_DEMOS = [
+  { key: "pizzaria-balanced", label: "Pizza order" },
+  { key: "segunda_via-balanced", label: "Billing copy" },
+  { key: "pizzaria-interrupcao", label: "Interruption" }
+];
+const CMP_SCENARIOS = [
+  { id: "pizzaria", label: "Pizza order" },
+  { id: "segunda_via", label: "Billing copy" }
+];
+const SOURCE_META = {
+  intent: { label: "answered without an LLM", cls: "src-ok" },
+  script: { label: "answered by Ermis", cls: "src-ok" },
+  llm: { label: "handed to the customer's LLM", cls: "src-llm" }
+};
+const allAudios = new Set();
+
+function voiceLabel(d) {
+  const tier = d.tts && d.tts.tier;
+  if (tier === "pro") return "Pro voice";
+  if (tier === "flash") return "Flash voice";
+  return d.profile === "latency" ? "Flash voice" : "Pro voice";
+}
+
+function splitInterruptedText(text, ratio) {
+  const r = Math.max(0, Math.min(1, Number(ratio) || 0));
+  if (!text || r <= 0) return ["", text || ""];
+  if (r >= 1) return [text, ""];
+  const raw = Math.round(text.length * r);
+  const prev = text.lastIndexOf(" ", raw);
+  const next = text.indexOf(" ", raw);
+  let cut = raw;
+  if (prev > 0 && next > 0) cut = (raw - prev <= next - raw) ? prev : next;
+  else if (prev > 0) cut = prev;
+  else if (next > 0) cut = next;
+  return [text.slice(0, cut), text.slice(cut)];
+}
+
+function renderAgentTag(s) {
+  if (s.channel !== "agent" || !s.decide) return "";
+  const parts = [];
+  const intent = s.decide.intent || s.intent;
+  if (intent) {
+    parts.push(`<span class="chip chip-intent">intent <code>${esc(intent)}</code></span>`);
   }
+  const slotEntries = s.decide.slots && typeof s.decide.slots === "object" ? Object.entries(s.decide.slots) : [];
+  for (const [name, slot] of slotEntries) {
+    const rawVal = slot && typeof slot === "object" && "value" in slot ? slot.value : slot;
+    const valText = Array.isArray(rawVal) ? rawVal.join(", ") : String(rawVal ?? "");
+    const isInvalid = Boolean(slot && typeof slot === "object" && slot.status === "invalid");
+    parts.push(
+      `<span class="chip chip-slot${isInvalid ? " is-invalid" : ""}">` +
+      `<span class="k">${esc(name)}</span><span class="arr" aria-hidden="true">→</span><span class="v">${esc(valText)}</span>` +
+      (isInvalid ? '<span class="slot-status" title="Validation status: invalid">invalid</span>' : "") +
+      `</span>`
+    );
+  }
+  const src = SOURCE_META[s.decide.source];
+  if (src) {
+    parts.push(`<span class="chip chip-src ${src.cls}">${esc(src.label)}</span>`);
+  }
+  if (s.latency_s != null) {
+    parts.push(`<span class="chip chip-lat">${Number(s.latency_s).toFixed(2)} s</span>`);
+  }
+  return parts.length ? `<div class="turn-tags" aria-label="Ermis decision details">${parts.join("")}</div>` : "";
+}
+
+function renderTurn(s, idx) {
+  const isCaller = s.channel === "caller";
+  const who = isCaller ? "Caller" : "Ermis agent";
+  const classes = ["turn", isCaller ? "caller" : "agent"];
+  if (isCaller && s.barge_in) classes.push("is-barge-in");
+  let bodyHtml = esc(s.text);
+  let interruptHtml = "";
+  if (!isCaller && s.interrupted) {
+    const ratio = s.interrupted.played_ratio ?? 0;
+    const [spoken, unspoken] = splitInterruptedText(s.text, ratio);
+    const pct = Math.round(Math.max(0, Math.min(1, Number(ratio) || 0)) * 100);
+    bodyHtml = `<span class="spoken">${esc(spoken)}</span><span class="cut-mark" aria-hidden="true"></span><span class="cut" aria-label="Not spoken after interruption">${esc(unspoken)}</span>`;
+    interruptHtml = `<div class="interrupt-note">Caller interrupted at ${pct}% — the agent stopped and adapted</div>`;
+  }
+  const startLabel = fmt(s.start);
+  return (
+    `<li class="${classes.join(" ")}" data-idx="${idx}">` +
+      `<div class="turn-head">` +
+        `<button class="turn-seek" type="button" data-start="${s.start ?? 0}" aria-label="Play from ${startLabel}, ${who}">${startLabel}</button>` +
+        `<span class="turn-who">${who}</span>` +
+        (isCaller && s.barge_in ? '<span class="barge-badge">Barge-in</span>' : "") +
+      `</div>` +
+      `<div class="turn-text">${bodyHtml}</div>` +
+      interruptHtml +
+      renderAgentTag(s) +
+    `</li>`
+  );
+}
+
+function makePlayer(host, key, d, title, cleanupList) {
+  if (!d) return;
+  const lat = d.segments.filter(s => s.channel === "agent" && s.latency_s != null).map(s => s.latency_s);
+  const mean = lat.length ? lat.reduce((a, b) => a + b, 0) / lat.length : 0;
+  const decided = d.segments.filter(s => s.channel === "agent" && s.decide);
+  const noLlm = decided.filter(s => s.decide.source !== "llm").length;
+  const vLabel = voiceLabel(d);
+  const interruptedSegs = d.segments.filter(s => s.interrupted && s.interrupted.at != null);
+  const durFmt = fmt(d.duration_s);
+  const legendCut = interruptedSegs.length
+    ? `<span><i class="leg-cut"></i>Interruption (${interruptedSegs.map(s => s.interrupted.at.toFixed(1) + " s").join(", ")})</span>`
+    : "";
+  const noteHtml = d.note ? `<p class="call-note">${esc(d.note)}</p>` : "";
+  const turnsHtml = d.segments.map((s, i) => renderTurn(s, i)).join("");
+
+  host.insertAdjacentHTML("beforeend",
+    `<div class="player">` +
+      `<div class="top">` +
+        `<button class="play" type="button" aria-label="Play ${esc(title)}" aria-pressed="false">${PLAY}</button>` +
+        `<div class="head-info">` +
+          `<div class="ttl">${esc(title)}</div>` +
+          `<div class="meta"><span class="tm">0:00</span> / ${durFmt} · ${esc(vLabel)} · ${esc(d.profile)} profile</div>` +
+        `</div>` +
+        `<div class="head-stat">` +
+          `<div class="stat">${mean.toFixed(2)} s</div>` +
+          `<div class="meta">mean latency · ${noLlm}/${decided.length} without LLM</div>` +
+        `</div>` +
+      `</div>` +
+      noteHtml +
+      `<div class="lanes" role="slider" tabindex="0" aria-label="Audio timeline for ${esc(title)}" aria-valuemin="0" aria-valuemax="${Math.round(d.duration_s)}" aria-valuenow="0" aria-valuetext="0:00 of ${durFmt}"><canvas aria-hidden="true"></canvas></div>` +
+      `<div class="legend"><span><i style="background:var(--caller)"></i>Caller</span><span><i style="background:var(--agent)"></i>Ermis agent</span>${legendCut}</div>` +
+      `<ol class="turns" aria-label="Turn-by-turn transcript for ${esc(title)}">${turnsHtml}</ol>` +
+      `<audio preload="none" src="demo/${esc(key)}.mp3"></audio>` +
+    `</div>`
+  );
+
+  const el = host.lastElementChild;
+  const lanesEl = el.querySelector(".lanes");
+  const cv = el.querySelector("canvas");
+  const au = el.querySelector("audio");
+  const btn = el.querySelector(".play");
+  const tm = el.querySelector(".tm");
+  const turnEls = Array.from(el.querySelectorAll(".turn"));
+  let rafId = 0;
+  let pendingSeek = null;
+
+  function isActiveSeg(s, t) {
+    if (s.start == null) return false;
+    const end = s.end ?? s.start;
+    return t >= s.start - 0.04 && t <= end + 0.08;
+  }
+
+  function draw() {
+    const W = cv.clientWidth, H = cv.clientHeight;
+    if (!W || !H) return;
+    const r = devicePixelRatio || 1;
+    cv.width = W * r; cv.height = H * r;
+    const g = cv.getContext("2d");
+    g.scale(r, r);
+    g.clearRect(0, 0, W, H);
+
+    const divH = 20, lane = (H - divH) / 2;
+    const X = t => (t / d.duration_s) * W;
+    const cc = css("--caller"), ca = css("--agent"), ink = css("--ink"), muted = css("--muted"), line = css("--line"), surf = css("--surface");
+    const curT = au.currentTime || 0;
+    const hasProgress = curT > 0 || !au.paused;
+
+    const lanes = [["caller", 0, cc], ["agent", lane + divH, ca]];
+    for (const [ch, y0, col] of lanes) {
+      for (const s of d.segments) {
+        if (s.channel !== ch || s.start == null || s.end == null) continue;
+        const sx = X(s.start), sw = Math.max(2, X(s.end) - sx);
+        const active = hasProgress && isActiveSeg(s, curT);
+        g.fillStyle = col + (active ? "3b" : s.barge_in ? "2e" : "1c");
+        g.fillRect(sx, y0, sw, lane);
+        if (active || s.barge_in) {
+          g.fillStyle = col;
+          g.fillRect(sx, ch === "caller" ? y0 : y0 + lane - 2, sw, 2);
+        }
+      }
+      const pk = (d.peaks && d.peaks[ch]) || [];
+      if (pk.length) {
+        const bw = W / pk.length, mid = y0 + lane / 2;
+        g.fillStyle = col;
+        for (let i = 0; i < pk.length; i++) {
+          const h = Math.max(1, pk[i] * lane * 0.88);
+          g.fillRect(i * bw, mid - h / 2, Math.max(1, bw - 0.6), h);
+        }
+      }
+      g.fillStyle = muted;
+      g.font = "600 10px IBM Plex Sans, sans-serif";
+      g.fillText(ch === "caller" ? "CALLER" : "AGENT", 4, y0 + 11);
+    }
+
+    g.strokeStyle = line;
+    g.beginPath(); g.moveTo(0, lane + divH / 2); g.lineTo(W, lane + divH / 2); g.stroke();
+
+    let lastPillRight = -Infinity;
+    for (const s of d.segments) {
+      if (s.channel !== "agent" || s.latency_s == null || s.start == null) continue;
+      const label = s.latency_s.toFixed(2) + " s";
+      g.font = "500 10px IBM Plex Mono, monospace";
+      const w = g.measureText(label).width + 8;
+      let lx = Math.max(2, Math.min(W - w - 2, X(s.start) - w));
+      if (lx < lastPillRight + 2) continue;
+      lastPillRight = lx + w;
+      g.fillStyle = surf; g.fillRect(lx, lane + 3, w, 14);
+      g.strokeStyle = ca; g.strokeRect(lx, lane + 3, w, 14);
+      g.fillStyle = ink; g.fillText(label, lx + 4, lane + 13);
+    }
+
+    for (const s of interruptedSegs) {
+      const ix = Math.max(1, Math.min(W - 1, X(s.interrupted.at)));
+      g.save();
+      g.strokeStyle = cc;
+      g.lineWidth = 1.8;
+      g.setLineDash([4, 3]);
+      g.beginPath(); g.moveTo(ix, 0); g.lineTo(ix, H); g.stroke();
+      g.restore();
+
+      g.fillStyle = cc;
+      g.beginPath(); g.arc(ix, lane + divH / 2, 3.5, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = surf; g.lineWidth = 1.2; g.stroke();
+
+      const tag = "interrupted · " + s.interrupted.at.toFixed(1) + "s";
+      g.font = "600 10px IBM Plex Mono, monospace";
+      const tw = g.measureText(tag).width + 10;
+      const tx = Math.max(54, Math.min(W - tw - 2, ix - tw / 2));
+      g.fillStyle = cc;
+      g.fillRect(tx, 2, tw, 15);
+      g.fillStyle = surf;
+      g.fillText(tag, tx + 5, 13);
+    }
+
+    const p = Math.max(0, Math.min(W - 2, X(curT) - 1));
+    g.fillStyle = ink;
+    g.fillRect(p, 0, 2, H);
+  }
+
   function update() {
-    tm.textContent = fmt(au.currentTime);
-    const t = au.currentTime, s = d.segments.filter(s => s.start != null && t >= s.start - 0.05 && t <= (s.end ?? s.start) + 0.6).pop();
-    cap.innerHTML = s ? `<span class="who" style="color:var(${s.channel === "caller" ? "--caller" : "--agent"})">${s.channel === "caller" ? "Caller" : "Ermis agent"}${s.intent && s.channel === "agent" ? " · intent " + esc(s.intent) : ""}</span><span>${esc(s.text)}</span>` : "";
+    const t = au.currentTime || 0;
+    const tFmt = fmt(t);
+    tm.textContent = tFmt;
+    lanesEl.setAttribute("aria-valuenow", String(Math.round(t)));
+    lanesEl.setAttribute("aria-valuetext", `${tFmt} of ${durFmt}`);
+    const hasProgress = t > 0 || !au.paused;
+    for (let i = 0; i < d.segments.length; i++) {
+      const active = hasProgress && isActiveSeg(d.segments[i], t);
+      const li = turnEls[i];
+      if (!li) continue;
+      li.classList.toggle("is-active", active);
+      if (active) li.setAttribute("aria-current", "true");
+      else li.removeAttribute("aria-current");
+    }
     draw();
   }
-  btn.addEventListener("click", () => { if (au.paused) { players.forEach(p => p !== au && p.pause()); au.play(); } else au.pause(); });
-  au.addEventListener("play", () => btn.innerHTML = PAUSE); au.addEventListener("pause", () => btn.innerHTML = PLAY);
-  au.addEventListener("timeupdate", update); au.addEventListener("ended", () => { btn.innerHTML = PLAY; });
-  cv.addEventListener("click", e => { const r = cv.getBoundingClientRect(); au.currentTime = (e.clientX - r.left) / r.width * d.duration_s; if (au.paused) { players.forEach(p => p !== au && p.pause()); au.play(); } update(); });
-  players.push(au); new ResizeObserver(draw).observe(cv); draw();
-  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw); } catch (e) {}
-}
-function fmt(t) { t = Math.max(0, t || 0); return Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0"); }
-if (!document.querySelector('[aria-labelledby="t-listen"]').hidden) fetch("demo/demos.json").then(r => r.json()).then(D => {
-  const scen = ["pizzaria", "segunda_via"]; let cur = "pizzaria";
-  function render() {
-    players.forEach(p => p.pause()); players.length = 0;
-    document.getElementById("tabs-call").innerHTML = scen.map(s => `<button class="tab" type="button" role="tab" aria-selected="${s === cur}" data-s="${s}">${NAMES[s]}</button>`).join("");
-    document.querySelectorAll("#tabs-call .tab").forEach(b => b.addEventListener("click", () => { cur = b.dataset.s; render(); }));
-    const m = document.getElementById("player-main"), c = document.getElementById("player-cmp"); m.innerHTML = ""; c.innerHTML = "";
-    makePlayer(m, `${cur}-latency`, D[`${cur}-latency`], `${NAMES[cur]} · ${PROF.latency}`);
-    for (const p of ["latency", "accuracy"]) makePlayer(c, `${cur}-${p}`, D[`${cur}-${p}`], PROF[p]);
+
+  function tick() {
+    update();
+    if (!au.paused) rafId = requestAnimationFrame(tick);
   }
-  render();
+
+  function seekAndPlay(seconds, shouldPlay) {
+    const clamped = Math.max(0, Math.min(d.duration_s, seconds));
+    if (au.readyState >= 1) {
+      pendingSeek = null;
+      au.currentTime = clamped;
+    } else {
+      pendingSeek = clamped;
+    }
+    if (shouldPlay && au.paused) {
+      allAudios.forEach(p => { if (p !== au) p.pause(); });
+      const pr = au.play();
+      if (pr && pr.catch) pr.catch(() => {});
+    } else if (au.readyState < 1) {
+      au.load();
+    }
+    update();
+  }
+
+  function togglePlay() {
+    if (au.paused) {
+      allAudios.forEach(p => { if (p !== au) p.pause(); });
+      const pr = au.play();
+      if (pr && pr.catch) pr.catch(() => {});
+    } else {
+      au.pause();
+    }
+  }
+
+  btn.addEventListener("click", togglePlay);
+  au.addEventListener("loadedmetadata", () => {
+    if (pendingSeek != null) {
+      au.currentTime = pendingSeek;
+      pendingSeek = null;
+      update();
+    }
+  });
+  au.addEventListener("play", () => {
+    btn.innerHTML = PAUSE;
+    btn.setAttribute("aria-label", `Pause ${title}`);
+    btn.setAttribute("aria-pressed", "true");
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
+  });
+  au.addEventListener("pause", () => {
+    btn.innerHTML = PLAY;
+    btn.setAttribute("aria-label", `Play ${title}`);
+    btn.setAttribute("aria-pressed", "false");
+    cancelAnimationFrame(rafId);
+    update();
+  });
+  au.addEventListener("timeupdate", update);
+  au.addEventListener("ended", () => {
+    btn.innerHTML = PLAY;
+    btn.setAttribute("aria-label", `Play ${title}`);
+    btn.setAttribute("aria-pressed", "false");
+    cancelAnimationFrame(rafId);
+    update();
+  });
+
+  lanesEl.addEventListener("click", e => {
+    const rect = cv.getBoundingClientRect();
+    if (!rect.width) return;
+    seekAndPlay(((e.clientX - rect.left) / rect.width) * d.duration_s, true);
+  });
+  lanesEl.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); seekAndPlay((au.currentTime || 0) - 5, false); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); seekAndPlay((au.currentTime || 0) + 5, false); }
+    else if (e.key === "Home") { e.preventDefault(); seekAndPlay(0, false); }
+    else if (e.key === "End") { e.preventDefault(); seekAndPlay(d.duration_s, false); }
+    else if (e.key === " " || e.key === "Enter") { e.preventDefault(); togglePlay(); }
+  });
+
+  for (let i = 0; i < turnEls.length; i++) {
+    const li = turnEls[i];
+    const start = d.segments[i].start ?? 0;
+    const seekBtn = li.querySelector(".turn-seek");
+    seekBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      seekAndPlay(start, true);
+    });
+    li.addEventListener("click", () => {
+      const sel = getSelection();
+      if (sel && sel.toString()) return;
+      seekAndPlay(start, true);
+    });
+  }
+
+  allAudios.add(au);
+  const ro = new ResizeObserver(draw);
+  ro.observe(cv);
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  try { mq.addEventListener("change", draw); } catch (e) {}
+  draw();
+
+  cleanupList.push(() => {
+    cancelAnimationFrame(rafId);
+    au.pause();
+    allAudios.delete(au);
+    ro.disconnect();
+    try { mq.removeEventListener("change", draw); } catch (e) {}
+  });
+}
+
+function wireTablist(container, panelId, items, getCur, onSelect) {
+  container.innerHTML = items.map((it, idx) => {
+    const sel = it.id === getCur();
+    return `<button class="tab" type="button" role="tab" id="${esc(container.id)}-${idx}" aria-controls="${esc(panelId)}" aria-selected="${sel}" tabindex="${sel ? 0 : -1}" data-id="${esc(it.id)}">${esc(it.label)}</button>`;
+  }).join("");
+  const tabs = Array.from(container.querySelectorAll('[role="tab"]'));
+  tabs.forEach((b, idx) => {
+    b.addEventListener("click", () => onSelect(b.dataset.id));
+    b.addEventListener("keydown", e => {
+      let next = -1;
+      if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next >= 0) {
+        e.preventDefault();
+        const nextId = tabs[next].dataset.id;
+        onSelect(nextId);
+        const focusBtn = container.querySelector(`[data-id="${nextId}"]`);
+        if (focusBtn) focusBtn.focus();
+      }
+    });
+  });
+}
+
+function fmt(t) { t = Math.max(0, t || 0); return Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0"); }
+
+if (!document.querySelector('[aria-labelledby="t-listen"]').hidden) fetch("demo/demos.json").then(r => r.json()).then(D => {
+  let curListen = LISTEN_DEMOS[0].key;
+  let curCmp = CMP_SCENARIOS[0].id;
+  const mainCleanups = [];
+  const cmpCleanups = [];
+
+  function renderMain() {
+    while (mainCleanups.length) mainCleanups.pop()();
+    const tabsEl = document.getElementById("tabs-call");
+    wireTablist(tabsEl, "player-main", LISTEN_DEMOS.map(x => ({ id: x.key, label: x.label })), () => curListen, id => { curListen = id; renderMain(); });
+    const host = document.getElementById("player-main");
+    host.innerHTML = "";
+    const activeTab = tabsEl.querySelector('[aria-selected="true"]');
+    if (activeTab) host.setAttribute("aria-labelledby", activeTab.id);
+    const meta = LISTEN_DEMOS.find(x => x.key === curListen) || LISTEN_DEMOS[0];
+    const d = D[curListen];
+    if (d) makePlayer(host, curListen, d, `${meta.label} · ${voiceLabel(d)}`, mainCleanups);
+  }
+
+  function renderCmp() {
+    while (cmpCleanups.length) cmpCleanups.pop()();
+    const tabsEl = document.getElementById("tabs-cmp");
+    wireTablist(tabsEl, "player-cmp", CMP_SCENARIOS, () => curCmp, id => { curCmp = id; renderCmp(); });
+    const host = document.getElementById("player-cmp");
+    host.innerHTML = "";
+    const activeTab = tabsEl.querySelector('[aria-selected="true"]');
+    if (activeTab) host.setAttribute("aria-labelledby", activeTab.id);
+    for (const prof of ["balanced", "latency"]) {
+      const key = `${curCmp}-${prof}`;
+      const d = D[key];
+      if (d) makePlayer(host, key, d, `${voiceLabel(d)} · ${prof} profile`, cmpCleanups);
+    }
+  }
+
+  renderMain();
+  renderCmp();
 });
 
 function calc() {
