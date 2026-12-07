@@ -392,7 +392,7 @@ async def run(args) -> None:
         w.writeframes(stereo.tobytes())
     meta = {"scenario": args.scenario, "profile": args.profile, "agent_voice": sc["agent_voice"], "voice_sent": voice,
             "priority": args.priority or "balanced (profile default)",
-            "tts": {"tier": "pro (k24)" if args.priority == "accuracy" or args.profile == "accuracy" else "adaptive",
+            "tts": {"tier": "pro" if args.priority == "accuracy" or args.profile == "accuracy" else "adaptive",
                     "verified": False},
             "session_id": session.get("session_id") or session.get("id"),
             "duration_s": round(n / 8000, 2), "segments": segments}
@@ -408,7 +408,7 @@ def main() -> None:
     p.add_argument("--scenario", choices=list(SCENARIOS), default="pizzaria")
     p.add_argument("--profile", default="balanced")
     p.add_argument("--voice", default=None)
-    p.add_argument("--priority", default=None, help="transcription_priority override (accuracy pins the k24 voice)")
+    p.add_argument("--priority", default=None, help="transcription_priority override (accuracy pins the Pro voice)")
     p.add_argument("--out", required=True)
     asyncio.run(run(p.parse_args()))
 
