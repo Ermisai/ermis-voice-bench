@@ -4,7 +4,7 @@ Public evaluation protocol, 8 kHz telephony channel simulator, statistical scrip
 
 - **Code & Protocol License:** Apache-2.0 (`LICENSE`)
 - **Dataset License:** CC-BY-4.0 (`DATASET_LICENSE`)
-- **Evaluation audio (Hugging Face):** `https://huggingface.co/datasets/ermis-ai/ermis-voice-bench` (not released yet)
+- **Evaluation audio (Hugging Face):** `https://huggingface.co/datasets/ermis-ai/ermis-voice-bench` (184 simulated calls, 8 kHz MP3 + JSONL, CC BY 4.0)
 - **GitHub Repository:** `https://github.com/Ermisai/ermis-voice-bench`
 
 ---
@@ -35,7 +35,7 @@ Public evaluation protocol, 8 kHz telephony channel simulator, statistical scrip
 | `protocol/personas_en.py` | EN caller personas |
 | `protocol/analise_rigor.py` | Exact McNemar test, Fisher exact test, and 95% Wilson CI calculator |
 | `protocol/eot_ulaw_runner.py` | Real-time 8 kHz $\mu$-law `eot-bench` runner over the public Ermis Voice SDK/API |
-| `scripts/build_hf_dataset.py` | Exports battery calls (8 kHz MP3 + JSONL metadata) for the future audio release |
+| `scripts/build_hf_dataset.py` | Exports battery calls (8 kHz MP3 + JSONL metadata) for the audio release on Hugging Face |
 | `datasets/sentimento-ptbr/` | 415 synthetic PT-BR customer utterances with human and Ermis sentiment labels (CC BY 4.0) |
 | `site/` | Project page (GitHub Pages): report PDFs (EN and PT) and figures |
 
@@ -45,11 +45,11 @@ Included:
 - the evaluation protocol as code: personas, scenarios and success criteria, the telephone channel simulator, the
   `eot-bench` runner and the statistics;
 - `datasets/sentimento-ptbr/`: 415 synthetic or hand-written utterances with labels (no real customer data);
-- the technical report (English and Portuguese PDFs) and its figures, under `site/`.
+- the technical report (English and Portuguese PDFs) and its figures, under `site/`;
+- on Hugging Face, the evaluation audio: 92 pt-BR and 92 en-US simulated calls (8 kHz MP3) with per-call metadata.
+  All caller and agent voices are synthetic Ermis voices.
 
 Not included:
-- **Evaluation audio.** The simulated-call recordings are not released yet; the release will document the synthetic
-  voices used. The Hugging Face dataset link above is a placeholder until then.
 - **Private sets.** The CallCenter (telephone calls) and WPP (voice messages) sets used in the report are private,
   reported only as aggregates, and are not distributed. No calls from Ermis Voice customers were used.
 - **Third-party benchmarks.** `eot-bench`, Full-Duplex-Bench v1.0/v3 and TurnBench audio, and any 8 kHz version of it,
