@@ -1,5 +1,6 @@
 # Ermis Voice Bench (`ermis-voice-bench`)
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.12906-b31b1b?logo=arxiv)](https://arxiv.org/abs/2612.12906)
 [![Demo](https://img.shields.io/badge/Demo-GitHub%20Pages-blue?logo=github)](https://ermisai.github.io/ermis-voice-bench/)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-ermis--voice--bench-yellow)](https://huggingface.co/datasets/ermis-ai/ermis-voice-bench)
 [![License](https://img.shields.io/badge/code-Apache--2.0-green)](LICENSE)
