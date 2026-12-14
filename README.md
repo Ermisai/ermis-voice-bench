@@ -1,5 +1,10 @@
 # Ermis Voice Bench (`ermis-voice-bench`)
 
+[![Demo](https://img.shields.io/badge/Demo-GitHub%20Pages-blue?logo=github)](https://ermisai.github.io/ermis-voice-bench/)
+[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-ermis--voice--bench-yellow)](https://huggingface.co/datasets/ermis-ai/ermis-voice-bench)
+[![License](https://img.shields.io/badge/code-Apache--2.0-green)](LICENSE)
+[![Data license](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](DATASET_LICENSE)
+
 Public evaluation protocol, 8 kHz telephony channel simulator, statistical scripts and a customer-sentiment dataset accompanying the **Ermis Voice Technical Report** (*Ermis Voice: Listening and Turn-Boundary Control for CPU-Based Telephone Voice Agents*, December 2026).
 
 - **Code & Protocol License:** Apache-2.0 (`LICENSE`)
